@@ -104,7 +104,7 @@ const VCRow = {
             firm: 'Andreessen Horowitz (a16z)',
             partner: 'Marc Andreessen & Ben Horowitz',
             founded: '2009',
-            aum: '$100B+ AUM',
+            aum: '$106.5B AUM',
             milestone:
                 'Jan 9, 2026: closed $15B — more than double its 2024 raise and ~18% of all US VC dollars raised in 2025.',
             portfolio: ['OpenAI', 'Thinking Machines', 'Mistral', 'Anduril', 'Databricks'],
@@ -120,7 +120,7 @@ const VCRow = {
             firm: 'Sequoia Capital',
             partner: 'Alfred Lin & Pat Grady',
             founded: '1972',
-            aum: '~$85B AUM',
+            aum: '$82.2B AUM',
             milestone:
                 'Nov 19, 2026: Anthropic — whose $965B Series H Sequoia co-led in May — listed on Nasdaq as ANT after pricing at $83 on Nov 18, above a $70–78 range.',
             portfolio: ['Anthropic', 'Google', 'NVIDIA', 'Stripe', 'OpenAI'],
@@ -136,9 +136,9 @@ const VCRow = {
             firm: 'Thrive Capital',
             partner: 'Josh Kushner',
             founded: '2010',
-            aum: '~$25B AUM',
+            aum: '$50.5B AUM',
             milestone:
-                'Oct 29, 2026: Thrive Holdings is acquiring ADT at $10/share (~$7.6B equity, $15.3B enterprise value) — after Thrive closed its $10B Thrive X fund in Feb.',
+                'Oct 29, 2026: Thrive Holdings signed to acquire ADT at $10/share (~$7.6B equity, ~$15.3B enterprise value). The go-shop ran through Nov 28, with a possible extension through Dec 8 for parties already in the process. Close is expected in Q1 2027 — after Thrive closed its $10B Thrive X fund in Feb.',
             portfolio: ['OpenAI', 'Anduril', 'Stripe', 'Ramp', 'Databricks'],
             recentDeal: '~$1B into OpenAI; co-led Anduril at a $61B valuation with a16z',
             facts: [
@@ -151,7 +151,7 @@ const VCRow = {
             firm: 'Founders Fund',
             partner: 'Peter Thiel',
             founded: '2005',
-            aum: '~$16B AUM',
+            aum: '$58.9B gross assets',
             milestone: 'Mar 23, 2026: Founders Fund Growth IV reported $6.02B sold on its Form D — after a $4.6B Growth III in Apr 2025.',
             portfolio: ['xAI', 'Anduril', 'SpaceX', 'Palantir', 'Ramp'],
             recentDeal: 'Backer of xAI (now merged into SpaceX at a $250B mark)',
@@ -180,7 +180,7 @@ const VCRow = {
             firm: 'MGX',
             partner: 'Sheikh Tahnoon bin Zayed',
             founded: '2024',
-            aum: '~$100B mandate',
+            aum: '$49B Fund I',
             milestone:
                 "A founding Stargate partner — Abu Dhabi's sovereign wealth aimed squarely at the AI buildout.",
             portfolio: ['Stargate', 'OpenAI', 'xAI', 'AI infrastructure'],
@@ -195,7 +195,7 @@ const VCRow = {
             firm: 'SoftBank / Vision Fund',
             partner: 'Masayoshi Son',
             founded: '1981',
-            aum: '~$160B deployed',
+            aum: '$150B unrealized private',
             milestone:
                 'Oct 1, 2026: paid the final tranche of its $30B OpenAI follow-on — $64.6B in all for a ~13% stake — while holding 40% of the $500B Stargate JV.',
             portfolio: ['OpenAI', 'Stargate', 'Arm', 'Nvidia', 'Ampere'],
@@ -330,9 +330,9 @@ const VCRow = {
             rounds: 'Series A $225M → Microsoft $1.3B → pivot to enterprise',
         },
         stability: {
-            total: 350,
+            total: 232,
             valuation: 1200,
-            rounds: 'Series A $150M → 2024 recap → Aug 2026: $76M Series B (EA, UMG, Sony, Warner)',
+            rounds: 'Series A $150M → 2024 recap → Aug 25, 2026: $76M Series B (EA, Sony Music, UMG, Warner, AMD Ventures, Pacific Alliance). Company: $232M under CEO Prem Akkaraju since June 2024. No valuation disclosed.',
         },
         adept: { total: 415, valuation: 1000, rounds: 'Series B $350M → Amazon licensing deal' },
     },
