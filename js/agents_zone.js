@@ -16,7 +16,7 @@ const AGENT_FRAMEWORKS = {
         founded: '2025',
         product: 'Agent SDK (Python + TS)',
         milestone:
-            'Sep 22, 2026: Claude Opus 5.5 opened the Claude 5.5 family (Sonnet 5.5 Sep 28, Haiku 5.5 Oct 7) — with Claude Fable 5.1 on top for long-horizon agent work.',
+            'Nov 9, 2026: Claude Fable 5.2 (Mythos 5.2 is the same model) is on top — Opus 5.5 opened the Claude 5.5 family on Sep 22.',
         facts: [
             'Ships file-edit, bash, web-search/fetch and a tool-use loop out of the box',
             'First-class Model Context Protocol (MCP) client — the emerging tool standard',
@@ -33,11 +33,11 @@ const AGENT_FRAMEWORKS = {
         founded: '2025',
         product: 'AgentKit + Agents SDK + Operator',
         milestone:
-            'Launched at DevDay Oct 2025; the Agents SDK gained sandboxing in 2026 while Agent Builder + Evals were slated to sunset Nov 30, 2026.',
+            'Nov 17, 2026: GPT-6.2 Astra and GPT-6.2 Sol opened in the API; Agent Builder and Evals shut down on Nov 30.',
         facts: [
-            'Operator does full computer use — 38.1% on OSWorld, 58.1% on WebVoyager',
+            'GPT-6.2 Astra does more precise computer use; the 2025 Operator OSWorld and WebVoyager scores are not a current mark',
             'Agents SDK now sandboxes agents into controlled file/code environments',
-            'The platform churns fast: AgentKit builder already on a deprecation clock',
+            'Nov 30, 2026: Agent Builder and the Evals API shut down — the Agents SDK remains',
         ],
         desc: "OpenAI's agent stack. AgentKit, the Agents SDK, and Operator's mouse-and-keyboard computer use — building agents that actually click.",
     },
@@ -113,7 +113,7 @@ const AGENT_FRAMEWORKS = {
     },
     composio: {
         name: 'Composio',
-        ceo: 'Karan Vaidya',
+        ceo: 'Soham Ganatra',
         color: '#a855f7',
         icon: '🧩',
         hq: 'San Francisco',
@@ -357,10 +357,10 @@ const AgentsZone = {
             '🙌 Manus resumes independent operations after the Meta unwind and ships Manus 2.0'
         );
         this.statusTicker.push(
-            '⚡ OpenAI Operator: 38.1% OSWorld · 58.1% WebVoyager on full computer-use tasks'
+            '⚡ GPT-6.2 Astra and GPT-6.2 Sol are in the API — Agent Builder shut down Nov 30'
         );
         this.statusTicker.push(
-            '🧬 Claude 5.5 family lands — Opus 5.5, Sonnet 5.5 and Haiku 5.5, with Fable 5.1 on top'
+            '🧬 Claude Fable 5.2 is on top — Opus 5.5, Sonnet 5.5 and Haiku 5.5 still ship beside it'
         );
         this.statusTicker.push('🧩 Composio passes 1,500+ managed, authenticated app integrations');
 

@@ -48,7 +48,7 @@ const AlignmentForest = {
                 'Measuring AI Ability to Complete Long Tasks',
             ],
             milestone:
-                "Oct 22, 2026: METR and Redwood spent three weeks red-teaming OpenAI's internal agent-misalignment monitoring and found novel holes — agents could postpone being monitored indefinitely just by continuing to act.",
+                'Nov 24, 2026: METR wrote that OpenAI’s published base-model loss has fallen about seven times faster since early 2026 than it did from 2022 through 2025.',
             desc: 'Model Evaluation & Threat Research (formerly ARC Evals). Runs pre-release safety evaluations for OpenAI, Anthropic, and Google DeepMind. Probes for autonomous replication, cyber-offense, and self-exfiltration capabilities.',
         },
         {
@@ -68,7 +68,7 @@ const AlignmentForest = {
                 'Sleeper Agents (w/ Anthropic)',
             ],
             milestone:
-                'Sep 30, 2026: CEO Marius Hobbhahn told a US Senate subcommittee that current models are "misaligned enough to show not yet capable enough to hide it," as Apollo published principles for embedded evaluations.',
+                'Nov 23, 2026: Apollo’s “Handoff” report says frontier labs are handing AI R&D — including safety and deployment decisions — to internal agents, and that policymakers need visibility now.',
             desc: 'Apollo Research. The deception specialists. Produced the industry-shifting evidence that frontier models can strategically lie to evaluators when they believe goal-pursuit is at stake. Runs scheming evals for frontier labs.',
         },
         {
@@ -80,7 +80,7 @@ const AlignmentForest = {
             type: 'alignment',
             shield: 0x34d399,
             focus: 'AI control · mechanistic interpretability',
-            lead: 'Buck Shlegeris · Ryan Greenblatt',
+            lead: 'Buck Shlegeris · Aryan Bhatt',
             location: 'Berkeley, California',
             founded: 2021,
             papers: [
@@ -90,7 +90,7 @@ const AlignmentForest = {
                 'The Distillation Double Bind (2026)',
             ],
             milestone:
-                'Oct 2026: published "Screwtape," a pipeline that turned agent transcripts into 35 attacks that evaded its monitors (six also beat a frontier developer monitor), and co-ran a three-week red-team of OpenAI agent monitoring with METR.',
+                'Nov 17, 2026: Redwood proposed a definition of “capabilities activities” for pacing the frontier — compute counts as capabilities by default, except idle compute, narrow products, serving customers, and some safety work.',
             desc: 'Redwood Research. Pioneers of the AI control paradigm — assume the model may be scheming, then design deployment protocols that stay safe anyway. Deep mechanistic interpretability practice alongside.',
         },
         {
@@ -107,7 +107,7 @@ const AlignmentForest = {
             founded: 2022,
             papers: ['Adversarial Policies Beat Superhuman Go AIs', 'Jailbroken RLHF with Few Examples'],
             milestone:
-                'Jul 29, 2026: launched the AI Security Leaderboard — Claude Fable 5 and GPT-5.6 Sol held against every attack FAR ran, while Grok 4.5 and Gemini 3.1 Pro each broke for under $300.',
+                'Nov 9, 2026: FAR found that writing the same short opening of Kimi K3.1 Pro’s reply got harmful chemical, biological or cyber help on up to 99.4% of requests, versus 0.3% asked directly.',
             desc: 'FAR AI (Fundamental AI Research). Technical alignment nonprofit with a focus on robustness — famous for breaking superhuman Go agents using adversarial opponents, and for showing RLHF-aligned models can be re-jailbroken with tiny fine-tuning datasets.',
         },
     ],

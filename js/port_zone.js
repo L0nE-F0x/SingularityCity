@@ -12,7 +12,7 @@ const PortZone = {
             emoji: '🖥️',
             unit: 'rack',
             category: 'compute',
-            desc: 'Launched at CES Jan 2026 — six new chips, now in full production with racks running at CoreWeave, Google Cloud, Azure, OCI and Nebius.',
+            desc: 'Launched at CES Jan 2026 — six new chips. Now shipping, the fastest ramp in NVIDIA history, with racks running at CoreWeave, Google Cloud, Azure, OCI and Nebius.',
         },
         {
             id: 'gpu_b200',
@@ -156,11 +156,11 @@ const PortZone = {
                 emoji: '🛃',
                 desc: 'Where the chip war gets bureaucratic. Licenses, end-user checks and tariff stamps for every advanced-node shipment.',
                 milestone:
-                    "Aug 19, 2026: the first licensed H200s reached Chinese buyers — ByteDance and Tencent took ~10,000 each, held in Hong Kong because Beijing wants them kept outside the mainland.",
+                    'Nov 17, 2026: Nvidia said it is no longer shipping licensed H200-class Hopper chips to China — $2.4B went out last quarter, and its outlook now assumes zero China data-center compute revenue.',
                 facts: [
                     'Jan 2026: Washington moved H200-to-China sales to case-by-case review — a 50% volume cap and a 25% tariff; first deliveries landed in Aug',
-                    'Chinese firms are cleared for up to 100,000 H200s each — ~20,000 had reached ByteDance and Tencent by Aug',
-                    'Jun 2026: US says the ban follows Chinese firms even OUTSIDE China',
+                    'Nov 19, 2026: a House panel said Commerce had cleared nearly 900,000 Nvidia and AMD chips for Chinese firms through May — Reuters had ~600,000 H200s parked in Hong Kong',
+                    'Nov 19, 2026: a BIS rule put overseas data centers serving China-HQ firms under license — and rescinded the AI Diffusion Rule',
                     'China counters with gallium & rare-earth export licenses',
                 ],
             },
@@ -172,7 +172,7 @@ const PortZone = {
                 emoji: '📦',
                 desc: 'Bonded warehouse holding Vera Rubin racks and Blackwell pallets awaiting deployment to the Compute District.',
                 milestone:
-                    'Aug 26, 2026: Nvidia reported Vera Rubin in full production, with racks running at CoreWeave, Google Cloud, Microsoft Azure, OCI and Nebius.',
+                    'Nov 17, 2026: Nvidia said Vera Rubin NVL72 has shipped — the fastest product ramp in its history — with racks running at CoreWeave, Google Cloud, Microsoft Azure, OCI and Nebius.',
                 facts: [
                     'One Rubin-class rack outvalues its own delivery truck ~20×',
                     "Insurance won't cover a full warehouse — contents rotate out within 72 hours",
@@ -187,7 +187,7 @@ const PortZone = {
                 emoji: '🧱',
                 desc: 'Stacked steel from Kaohsiung, Busan, Rotterdam and Phoenix. The reach stacker never sleeps.',
                 milestone:
-                    'Feb 2026: HBM4 mass production began at SK Hynix and Samsung simultaneously — the single most fought-over cargo on this yard.',
+                    'Oct 28, 2026: SK Hynix said it expects HBM4 to overtake HBM3E in both shipments and revenue in Q4 — still the single most fought-over cargo on this yard.',
                 facts: [
                     "SK Hynix ships ~2/3 of NVIDIA's HBM4 — from Icheon via Busan",
                     'TSMC Arizona wafers now flow BOTH ways across the Pacific',

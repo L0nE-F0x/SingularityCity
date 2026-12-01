@@ -48,6 +48,7 @@ const JailData = {
             scope: { countries: ['AU', 'CZ', 'DE', 'US'] }, // gov-device bans — jurisdictional, not global.
             reason: 'Banned from government devices in your jurisdiction over data-security concerns.',
             source: 'https://www.federalregister.gov/documents/2026/10/20/2026-21447/notice-of-order-regarding-exclusion-and-removal-of-deepseek-products-from-federal-civilian-executive',
+            until: '2027-06-01',
             test: (m) => m.lab === 'deepseek' || /deepseek/i.test(m.name || ''),
         },
         {

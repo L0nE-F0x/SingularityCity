@@ -24,7 +24,7 @@ const VCRow = {
             emoji: '🌲',
             type: 'vcrow',
             color: '#b23b34',
-            desc: "The OG. Co-led Anthropic's $65B Series H at a $965B valuation — now riding Anthropic's Oct 26, 2026 S-1 to list on Nasdaq as ANT.",
+            desc: "The OG. Co-led Anthropic's $65B Series H at a $965B valuation — Anthropic listed on Nasdaq as ANT on Nov 19, 2026, priced at $83.",
         },
         {
             id: 'vcrow_thrive',
@@ -122,13 +122,13 @@ const VCRow = {
             founded: '1972',
             aum: '~$85B AUM',
             milestone:
-                'Oct 26, 2026: Anthropic — whose $965B Series H Sequoia co-led in May — publicly filed its S-1 to list on Nasdaq as ANT; no price range or date set yet.',
+                'Nov 19, 2026: Anthropic — whose $965B Series H Sequoia co-led in May — listed on Nasdaq as ANT after pricing at $83 on Nov 18, above a $70–78 range.',
             portfolio: ['Anthropic', 'Google', 'NVIDIA', 'Stripe', 'OpenAI'],
             recentDeal: 'Anthropic Series H, $65B (with Altimeter, Dragoneer, Greenoaks)',
             facts: [
                 'Seeded Apple, Google, NVIDIA, YouTube, Stripe — the canonical VC track record',
-                'Anthropic filed confidentially on Jun 1, 2026 and publicly on Oct 26 — price range and listing date still to come',
-                "At ~$2T it would surpass SpaceX's $1.77T June 2026 debut as the largest IPO on record",
+                'Nov 18, 2026: priced 980M Class A shares at $83 — up from an 825M roadshow at $70–78 — and began trading as ANT the next day',
+                'Nov 20, 2026: greenshoe took the IPO to 1.127B shares; Anthropic received ~$91.6B, plus ~$26B in a Class N placement',
                 '50+ years old and still writing the biggest checks in AI',
             ],
         },
@@ -152,7 +152,7 @@ const VCRow = {
             partner: 'Peter Thiel',
             founded: '2005',
             aum: '~$16B AUM',
-            milestone: 'Mar 2026: reportedly nearing a $6B close for Founders Fund Growth IV — after a $4.6B Growth III in Apr 2025.',
+            milestone: 'Mar 23, 2026: Founders Fund Growth IV reported $6.02B sold on its Form D — after a $4.6B Growth III in Apr 2025.',
             portfolio: ['xAI', 'Anduril', 'SpaceX', 'Palantir', 'Ramp'],
             recentDeal: 'Backer of xAI (now merged into SpaceX at a $250B mark)',
             facts: [
@@ -307,7 +307,7 @@ const VCRow = {
         anthropic: {
             total: 83000,
             valuation: 965000,
-            rounds: 'Google → Amazon $8B → Series G → Series H $65B at $965B (Sequoia co-led) → Oct 26, 2026: S-1 filed for Nasdaq (ANT)',
+            rounds: 'Google → Amazon $8B → Series G → Series H $65B at $965B (Sequoia co-led) → Nov 19, 2026: listed Nasdaq ANT, priced $83',
         },
         xai: {
             total: 32000,

@@ -15,7 +15,7 @@ const BackboneZone = {
             type: 'backbone',
             desc: "Where Meta's Project Waterworth surfaces — the world's longest subsea cable, 50,000 km across five continents, built to move AI traffic. Armored fiber pairs enter the city in a vault 40 m below sea level.",
             milestone:
-                "Feb 2025: Meta unveiled Project Waterworth — 50,000 km (longer than Earth's circumference), the world's longest subsea cable project, on the highest-capacity tech available, built for AI.",
+                'Sep 21, 2026: Meta announced Petal, a ~4,300-mile US–France subsea cable due live in 2029 — a sibling to Project Waterworth, the 50,000 km five-continent system it unveiled in Feb 2025 for AI traffic.',
             facts: [
                 'Meta has joined 20+ subsea cable projects; AI is now the primary driver',
                 '3 new oceanic corridors for high-speed AI connectivity',
@@ -79,7 +79,7 @@ const BackboneZone = {
             type: 'backbone',
             desc: 'The 24/7 nerve center. Engineers watch every packet, route and BGP session across the AI backbone. War room activates during outages — and in 2026, a bad BGP day can stall a training run worth millions.',
             milestone:
-                'The top 5 hyperscalers will spend $600B+ on infrastructure in 2026 (~$450B on AI) — and every byte of it is watched from rooms like this.',
+                'Oct 30, 2026: after Q3 earnings, Amazon, Alphabet, Meta, Microsoft and SpaceX are on track for $803–828B of capex in 2026 — and every byte of it is watched from rooms like this.',
             facts: [
                 'Monitors 985K+ BGP prefixes in the global routing table',
                 'AI-training traffic now shapes peak-hour capacity planning',
@@ -280,7 +280,9 @@ const BackboneZone = {
         this.statusTicker.push(
             '📈 800G links scaling · 1.6T optical moving from roadmap into real deployment'
         );
-        this.statusTicker.push('💰 Top-5 hyperscalers to spend $600B+ on infra in 2026 — ~75% on AI');
+        this.statusTicker.push(
+            '💰 Amazon, Alphabet, Meta, Microsoft + SpaceX on track for $803–828B capex in 2026'
+        );
 
         // Live cloud status (if available)
         if (this.cloudStatus.length > 0) {

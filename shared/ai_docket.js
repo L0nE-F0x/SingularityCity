@@ -26,21 +26,21 @@ export const DOCKET = [
         status: 'at summary judgment',
         color: '#ef4444',
         parties: ['openai', 'microsoft'],
-        note: 'Sep 4, 2026: the Times, OpenAI and Microsoft cross-moved for summary judgment on fair use before Judge Stein; the US government backed OpenAI. No ruling yet.'
+        note: 'Nov 12, 2026: Judge Stein gave the news plaintiffs until Nov 25 to move for summary judgment on RAG grounding and outputs (opposition Dec 11, reply Dec 18). They filed it Nov 25 (MDL ECF 2636). The Sep 4 fair-use cross-motions are still undecided.'
     },
     {
         case: 'Bartz v. Anthropic',
         status: 'settled — $1.5B approved',
         color: '#22c55e',
         parties: ['anthropic'],
-        note: 'Jul 20, 2026: Judge Martínez-Olguín (who took over from Judge Alsup) granted final approval and dismissed with prejudice — the largest copyright settlement in US history, ~$3,000 per pirated book. Only fee appeals remain; payouts start by Nov 15.'
+        note: 'Jul 20, 2026: Judge Martínez-Olguín granted final approval — about $3,000 a work. As of Dec 1 the settlement site still only expects a first installment of about 70% the week of Nov 23, and has not confirmed it was sent. Fee appeals remain.'
     },
     {
         case: 'Getty Images v. Stability AI',
         status: 'appeal pending',
         color: '#a855f7',
         parties: ['stability'],
-        note: 'UK High Court ruled model weights aren\'t "infringing copies"; Getty won leave to appeal (Jan 2026). In the US, Judge Trina Thompson (N.D. Cal.) refused to dismiss most of Getty\'s claims in Apr 2026.'
+        note: 'UK appeal CA-2026-000007 was part-heard Nov 11, 2026, and judgment was reserved Nov 12. The High Court had held model weights aren\'t "infringing copies." In the US, Judge Trina Thompson (N.D. Cal.) refused to dismiss most claims in Apr 2026.'
     },
     {
         case: 'California SB 53 (TFAIA)',
@@ -54,7 +54,7 @@ export const DOCKET = [
         status: 'transparency rules live',
         color: '#3b82f6',
         parties: [],
-        note: 'Aug 2, 2026: Article 50 transparency duties became enforceable (fines up to €15M or 3% of turnover); the AI Office sent its first formal GPAI information requests Aug 29. The Jun 29 Digital Omnibus pushed high-risk deadlines to Dec 2027/Aug 2028 and bans AI nudifier/CSAM tools from Dec 2, 2026.'
+        note: 'Aug 2, 2026: Article 50 transparency duties are enforceable (fines up to €15M or 3% of turnover). Nov 25: the Commission published Article 50 guidelines. The Jun 29 Digital Omnibus pushed high-risk deadlines to Dec 2027/Aug 2028; AI nudifier/CSAM bans start Dec 2, 2026.'
     },
     {
         case: 'UMG & Sony v. Suno · Sony v. Udio',

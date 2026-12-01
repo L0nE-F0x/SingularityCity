@@ -18,7 +18,7 @@ const SPACE_ORGS = {
         vehicle: 'Starship V3',
         program: 'AI1 orbital data-center constellation',
         milestone:
-            'Sep 28, 2026: Starship Flight 14 reached orbit for the first time and deployed 26 Starlink V3 satellites despite losing an engine on ascent, then splashed down north of Hawaii after a shortened three-hour flight.',
+            "Nov 14, 2026: Starbase's tower arms caught Starship Flight 15's ship as it returned from 14 orbits and 22.5 hours in space — the first catch of a Starship upper stage — after it deployed 26 Starlink V3 satellites; the booster was lost over the Gulf.",
         facts: [
             'Feb 2, 2026: SpaceX acquired xAI in a record-setting deal valuing the pair at $1.25T',
             'AI1 satellite: 70 m solar wingspan (wider than a 747-8), ~120–150 kW of compute per node',
@@ -39,7 +39,7 @@ const SPACE_ORGS = {
         vehicle: 'New Glenn',
         program: 'Blue Moon lunar cargo + orbital infrastructure',
         milestone:
-            "Oct 28, 2026: Blue Origin finished reassembling LC-36's access tower and expects the rebuilt pad ready in the first half of December — New Glenn's return-to-flight mission will carry a Blue Ring spacecraft.",
+            "Nov 4, 2026: CEO Dave Limp told staff New Glenn's return to flight moves to January 2027, about 10 days later than planned, after summer weather slowed the rebuild of LC-36 following May's static-fire explosion.",
         facts: [
             'Nov 13, 2025: became the 2nd company ever to land an orbital-class booster (at sea, 375 mi offshore)',
             'May 28, 2026: a New Glenn was lost in a static-fire anomaly that damaged LC-36 — now rebuilding under a hybrid config',
@@ -80,12 +80,12 @@ const SPACE_ORGS = {
         vehicle: 'Long March 10',
         program: 'Crewed Moon landing before 2030 + Tiangong station',
         milestone:
-            "Jul 10, 2026: the reusable Long March 10B, an offshoot of China's Moon rocket, debuted from Wenchang — its first stage caught in a net on a sea platform, a world first.",
+            "Nov 25, 2026: Shenzhou-24 launched from Jiuquan to Tiangong carrying Pakistan's Muhammad Zeeshan Ali — the first foreign astronaut to fly in China's crewed programme — alongside Tang Hongbo and Wu Yi.",
         facts: [
             'May 24, 2026: Shenzhou-23 crew launched to Tiangong on a year-long expedition',
             'Long March 10 is the tri-core Moon rocket for the pre-2030 crewed lunar landing',
             'Mengzhou capsule + Lanyue lander passed integrated tests in early 2026',
-            "Feb 11, 2026: a Long March 10A test stage flew the Mengzhou capsule's launch-escape demo",
+            'Jul 10, 2026: the reusable Long March 10B debuted — its first stage caught in a net on a sea platform, a world first',
         ],
         desc: 'China National Space Administration. Racing toward a pre-2030 crewed Moon landing with Long March 10 and Mengzhou.',
     },
@@ -100,9 +100,9 @@ const SPACE_ORGS = {
         vehicle: 'Ariane 64',
         program: 'Sovereign European launch + Copernicus Earth AI',
         milestone:
-            'Aug 27, 2026: Ariane 6 flew its first geostationary-transfer mission, lofting the MTG-I2 weather satellite; a 36-sat Amazon Leo batch is next, NET Nov 23.',
+            'Nov 24, 2026: Ariane 6 flew its tenth mission, placing 36 Amazon Leo satellites in orbit — its fourth Leo batch, 136 satellites in all; MetOp-SG-B1 is next, on Dec 17.',
         facts: [
-            'Three Amazon Leo batches flown in 2026 (Feb 12, Apr 30, Jun 17) — 100 satellites in all',
+            'Four Amazon Leo batches flown in 2026 (Feb 12, Apr 30, Jun 17, Nov 24) — 136 satellites in all',
             'Six Ariane 6 launches now expected in 2026 from Kourou, French Guiana',
             'Jun 17, 2026: upgraded P160C boosters debuted on Ariane 64, lifting 36 Leo sats',
             "23 member states fund Europe's independent access to space",
@@ -120,14 +120,14 @@ const SPACE_ORGS = {
         vehicle: 'Vulcan Centaur',
         program: 'National-security heavy lift (USSF)',
         milestone:
-            "Oct 28, 2026: ULA set Vulcan's return to flight for Nov 13 after a nine-month grounding — the first six-booster Vulcan, carrying 40 Amazon Leo satellites on redesigned solid-booster nozzles.",
+            "Nov 15, 2026: Vulcan's return to flight failed — low first-stage thrust left 40 Amazon Leo satellites short of orbit, the first launch failure in ULA's 20-year history. An FAA-overseen investigation is under way.",
         facts: [
             'Jul 2, 2026: last Atlas V satellite launch (29 Amazon Leo) — the 6 remaining Atlas Vs are all for Starliner',
             'Vulcan is powered by two Blue Origin BE-4 methalox engines',
-            'A Feb 2026 solid-booster nozzle failure grounded Vulcan for nine months; it returns NET Nov 13, 2026',
-            '100% mission success record across Atlas, Delta and Vulcan',
+            'A Feb 2026 solid-booster nozzle failure grounded Vulcan for nine months; its Nov 15, 2026 return flight failed to reach orbit',
+            'Flew Atlas, Delta and Vulcan for 20 years before its first launch failure, on Nov 15, 2026',
         ],
-        desc: 'United Launch Alliance. Vulcan Centaur hauls national-security payloads direct to GEO with a perfect success record.',
+        desc: 'United Launch Alliance. Vulcan Centaur was built to haul national-security payloads direct to GEO — and is grounded after its first failure, in Nov 2026.',
     },
     rocketlab: {
         name: 'Rocket Lab',
@@ -140,9 +140,9 @@ const SPACE_ORGS = {
         vehicle: 'Electron / Neutron',
         program: 'Dedicated smallsat launch + Neutron reusable medium-lift',
         milestone:
-            "Oct 14, 2026: Rocket Lab pushed Neutron's debut into 2027 after finding air pockets in its carbon-fibre propellant domes; a new date comes once testing wraps in Q1 2027.",
+            "Nov 14, 2026: Electron flew its 100th launch, lofting an Earth-observation satellite for Japan's iQPS from New Zealand; Neutron's debut remains no earlier than 2027.",
         facts: [
-            "Electron: 60+ launches, the world's most active small launcher",
+            "Electron: 100 launches as of Nov 14, 2026 — the world's most active small launcher",
             'Neutron debut slipped again, to 2027, over voids in its carbon-fibre propellant domes',
             'Archimedes methalox engines power the reusable Neutron first stage',
             'Also builds spacecraft: ESCAPADE Mars probes, Photon, solar arrays',
@@ -160,7 +160,7 @@ const SPACE_ORGS = {
         vehicle: 'LVM3',
         program: 'Gaganyaan human spaceflight',
         milestone:
-            'Oct 16, 2026: ISRO completed Gaganyaan crew module–service module separation tests at VSSC, Thiruvananthapuram; the uncrewed Gaganyaan-1 flight with Vyommitra still targets late 2026.',
+            "Nov 24, 2026: Chairman V. Narayanan denied reports that the uncrewed Gaganyaan-1 flight with Vyommitra had slipped to 2027, saying the rocket is ready and the mission is 'in the final phase' — but gave no launch date.",
         facts: [
             '8,000+ ground tests completed for Gaganyaan by early 2026',
             'Apr 10, 2026: crew module aced an air-drop test over the Bay of Bengal',
@@ -184,7 +184,7 @@ const SPACE_ORGS = {
             "Oct 20, 2026: an H3 launched MMX, Japan's Phobos sample-return probe, from Tanegashima — due at Mars in Sept 2027, with samples home in 2031.",
         facts: [
             'SLIM made Japan the 5th country to soft-land on the Moon — within 100 m of target',
-            'H3 is operated jointly with Mitsubishi Heavy Industries',
+            'Nov 2026: JAXA announced it will hand H3 launch operations over to Mitsubishi Heavy Industries',
             'HTV-X is the new ISS cargo ship, evolved from Kounotori',
             'A JAXA astronaut is slated to be the first non-American on the lunar surface',
         ],
@@ -221,7 +221,7 @@ const SPACE_ORGS = {
         vehicle: 'Antares 330',
         program: 'ISS cargo + in-orbit satellite servicing',
         milestone:
-            'Antares 330 pairs a new Firefly-built first stage with Cygnus cargo ships bound for the ISS from Wallops Island.',
+            'Nov 29, 2026: a Cygnus XL named for astronaut Jim Lovell launched on NG-25 with 11,000 lb of ISS cargo — on a SpaceX Falcon 9 from Cape Canaveral, while Antares 330 and its Firefly-built first stage are still in development.',
         facts: [
             'Cygnus freighters have delivered 60+ tons of cargo to the ISS',
             'Its MEV servicing vehicles were the first to dock with and extend live GEO satellites',
@@ -281,7 +281,7 @@ const SPACE_BLDS = [
         fl: 1,
         org: 'spacex',
         type: 'launchpad',
-        desc: 'Starship V3 launch mount with Mechazilla catch tower. Starship first reached orbit in Sept 2026; AI1 orbital data-center sats are slated to follow from 2028.',
+        desc: 'Starship V3 launch mount with Mechazilla catch tower. Starship first reached orbit in Sept 2026 and a ship was first caught back at Starbase in Nov 2026; AI1 data-center sats are slated to follow from 2028.',
     },
     {
         id: 'pad_blue_origin',
@@ -326,7 +326,7 @@ const SPACE_BLDS = [
         fl: 1,
         org: 'ula',
         type: 'launchpad',
-        desc: 'Cape Canaveral Space Launch Complex 41. Vulcan Centaur flies national-security missions direct to GEO — returning to flight in Nov 2026 after a nine-month grounding.',
+        desc: 'Cape Canaveral Space Launch Complex 41. Vulcan Centaur flies national-security missions direct to GEO — grounded again after its Nov 2026 return-to-flight launch failed to reach orbit.',
     },
     {
         id: 'pad_rocketlab',
@@ -344,7 +344,7 @@ const SPACE_BLDS = [
         fl: 1,
         org: 'northrop_grumman',
         type: 'launchpad',
-        desc: 'Mid-Atlantic Regional Spaceport Pad 0A, Wallops Island. Antares 330 launches Cygnus cargo freighters to the ISS.',
+        desc: 'Mid-Atlantic Regional Spaceport Pad 0A, Wallops Island. Antares 330, still in development, is being built to launch Cygnus cargo freighters to the ISS.',
     },
     {
         id: 'pad_firefly',
@@ -353,7 +353,7 @@ const SPACE_BLDS = [
         fl: 1,
         org: 'firefly',
         type: 'launchpad',
-        desc: 'Vandenberg SLC-2 West. Firefly Alpha responsive launches — and the staging point for Blue Ghost lunar landers.',
+        desc: "Vandenberg SLC-2 West. Firefly Alpha responsive launches fly from here; Blue Ghost Mission 1 left for the Moon on a SpaceX Falcon 9 from Kennedy's LC-39A.",
     },
     {
         id: 'pad_landspace',

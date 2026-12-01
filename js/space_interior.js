@@ -72,7 +72,7 @@ const SpaceInterior = {
             },
             plaque: [
                 'Moon landing before 2030',
-                'Shenzhou-23: year-long mission',
+                'Shenzhou-24: 1st foreign astronaut',
                 'LM-10 booster recovered at sea',
             ],
             npcs0: [
@@ -88,9 +88,9 @@ const SpaceInterior = {
             showcase: {
                 kind: 'sat',
                 label: 'Amazon Leo Satellite',
-                sub: '32–36 per Ariane 64 — three batches flown in 2026',
+                sub: '32–36 per Ariane 64 — four batches flown in 2026',
             },
-            plaque: ['Ariane 64: 4-booster config', '6 launches expected in 2026', 'Next: 36 Leo sats, NET Nov 23'],
+            plaque: ['Ariane 64: 4-booster config', '6 launches expected in 2026', 'Next: MetOp-SG-B1, Dec 17'],
             npcs0: [
                 ['DDO Kourou', 0xef4444],
                 ['Range Safety CSG', null],
@@ -104,8 +104,8 @@ const SpaceInterior = {
             showcase: { kind: 'engine', label: 'BE-4 Engine', sub: 'Methalox power, built by Blue Origin' },
             plaque: [
                 'USSF-87 direct to GEO',
-                'Vulcan returns to flight Nov 13',
-                '100% mission success record',
+                'Nov 15: Vulcan return failed',
+                'First ULA failure in 20 years',
             ],
             npcs0: [
                 ['Vulcan Launch Dir', 0xef4444],
@@ -122,7 +122,7 @@ const SpaceInterior = {
                 label: 'Archimedes Engine',
                 sub: 'Methalox engine for reusable Neutron',
             },
-            plaque: ['Neutron debut: 2027', '5-launch Neutron deal signed', 'Electron: 60+ flights'],
+            plaque: ['Neutron debut: 2027', '5-launch Neutron deal signed', 'Electron: 100th launch flown'],
             npcs0: [
                 ['Neutron Test Lead', 0xef4444],
                 ['Electron Recovery', null],

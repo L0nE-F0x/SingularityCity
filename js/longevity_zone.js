@@ -16,7 +16,7 @@ const LONGEVITY_COMPANIES = {
         drug: 'AlphaFold 3 oncology candidates',
         program: 'AI-first drug design on AlphaFold 3',
         milestone:
-            'Oct 8, 2026: reportedly in early talks to raise at a $40B–$50B valuation — five months after its $2.1B Series B, with its AI-designed drugs still preclinical.',
+            'Nov 17, 2026: raised a $5B Series C co-led by Greenoaks and Sequoia at a reported ~$50B valuation — six months after its $2.1B Series B, with its AI-designed drugs still preclinical.',
         facts: [
             'A DeepMind spin-off; AlphaFold 3 predicts protein–DNA–ligand interactions at atomic precision',
             'May 12, 2026: $2.1B Series B led by Thrive Capital — first human trials now targeted by end-2026',
@@ -107,7 +107,7 @@ const LONGEVITY_COMPANIES = {
         drug: 'Aging-biology pipeline',
         program: 'Treat aging itself as a disease',
         milestone:
-            "Jun 23, 2026: FDA granted Breakthrough Therapy status to fosigotifator — Calico's eIF2B drug for vanishing white matter, an ultra-rare brain disease with no approved treatment.",
+            "Oct 22, 2026: the EMA granted PRIME status to fosigotifator — Calico's eIF2B drug for vanishing white matter, an ultra-rare brain disease with no approved treatment — four months after the FDA's Breakthrough Therapy nod.",
         facts: [
             'Founded and chaired by ex-Genentech/Apple chairman Art Levinson',
             'Backed by Alphabet + AbbVie with billions in committed capital',
