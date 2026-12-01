@@ -12,10 +12,11 @@
    walks back out of the jail to its home lab on the next scan. No manual cleanup.
 
    Real-world events seeding the first ban list (June 2026):
-     • DeepSeek — banned from GOVERNMENT DEVICES in Australia, Czechia, Germany and several U.S.
-       states over data-security concerns. → scope: those countries.
-       https://cybernews.com/security/us-lawmakers-bill-bans-chinese-ai-models-across-federal-agencies/
-     • Grok — access blocked nationwide by a Turkish court order. → scope: Turkey only.
+     • DeepSeek — banned from GOVERNMENT DEVICES in Australia, Czechia and the U.S.
+       (federal order, Federal Register 2026-10-20). Germany is not in this rule: Berlin's
+       2025 step was an app-store delisting request, not a device ban.
+     • Grok — a July 2025 Turkish court order blocked Grok content. It was not reconfirmed
+       as a nationwide block as of Dec 2026, so the seed carries an until date that has passed.
      • (retired) Claude Fable 5 + Mythos 5 — forced offline worldwide by a U.S. export directive
        ~3 days after the Jun 9 2026 launch, then RESTORED late June 2026. The seed rule was removed
        when the ban lifted; live bans now come from the Supabase ai_bans table (news bot), which
@@ -44,8 +45,8 @@ const JailData = {
         {
             id: 'deepseek_govt',
             label: 'Government Device Ban',
-            authority: 'AU · CZ · DE · U.S. federal + states',
-            scope: { countries: ['AU', 'CZ', 'DE', 'US'] }, // gov-device bans — jurisdictional, not global.
+            authority: 'AU · CZ · U.S. federal',
+            scope: { countries: ['AU', 'CZ', 'US'] }, // gov-device bans — jurisdictional, not global. DE omitted: 2025 app-store request, not a device ban.
             reason: 'Banned from government devices in your jurisdiction over data-security concerns.',
             source: 'https://www.federalregister.gov/documents/2026/10/20/2026-21447/notice-of-order-regarding-exclusion-and-removal-of-deepseek-products-from-federal-civilian-executive',
             until: '2027-06-01',
@@ -56,8 +57,9 @@ const JailData = {
             label: 'Turkey (Court Order)',
             authority: 'Republic of Türkiye',
             scope: { countries: ['TR'] }, // a single-country court block — only Turkish viewers see it.
-            reason: 'A Turkish court blocked access to Grok content (Jul 2025) over responses insulting Erdoğan and Atatürk.',
+            reason: 'A Turkish court blocked access to Grok content (Jul 2025) over responses insulting Erdoğan and Atatürk. Not reconfirmed as a nationwide block as of Dec 2026.',
             source: 'https://www.cyprus-mail.com/2025/07/09/turkey-blocks-xs-grok-content-for-alleged-insults-to-erdogan-religious-values',
+            until: '2026-07-09', // one year after the order; already past, so the seed releases instead of detaining forever
             test: (m) => /\bgrok\b/i.test(m.name || '') || /grok/i.test(m.id || ''),
         },
     ],

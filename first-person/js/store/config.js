@@ -32,7 +32,7 @@ export const INTEGRATION = {
     newsFeeds: [
         { url: 'https://techcrunch.com/category/artificial-intelligence/feed/', source: 'TechCrunch' },
         { url: 'https://www.theverge.com/rss/ai-artificial-intelligence/index.xml', source: 'The Verge' },
-        { url: 'https://venturebeat.com/category/ai/feed/', source: 'VentureBeat' },
+        { url: 'https://feeds.feedburner.com/venturebeat/SZYF', source: 'VentureBeat' },
         { url: 'https://arstechnica.com/tag/ai/feed/', source: 'Ars Technica' }
     ],
     labKeywords: {

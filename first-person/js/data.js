@@ -74,8 +74,8 @@ export const SEED = [
     { id: 'grok-1-5', name: 'Grok-1.5', lab: 'xai', rel: '2024-03-28', ret: null, phase: 'released', os: false, desc: 'Rebellious AI with real-time access to X.', personality: 'Sarcastic and witty', talent: 'Real-time snark', favSpot: 'Neon Alley', benchmarks: { MMLU: 81.3, HumanEval: 74.1, MATH: 50.6, GPQA: 41.0, ARC: 91.2, MGSM: 80.4, ELO: 1195 }, arch: { params: '314B', type: 'MoE (8 experts)', tokens: 'Unknown', compute: 'Unknown' } },
     { id: 'gpt-3-5', name: 'GPT-3.5', lab: 'openai', rel: '2022-11-30', ret: '2024-07-25', phase: 'retired', os: false, desc: 'The model that started the ChatGPT revolution.', personality: 'Wise and tired', talent: 'Historical trivia', favSpot: 'Graveyard', benchmarks: { MMLU: 70.0, HumanEval: 48.1, MATH: 34.1, GPQA: 25.0, ARC: 85.2, MGSM: 56.3, ELO: 1050 }, arch: { params: '175B', type: 'Dense', tokens: '300B', compute: '3.1e23 FLOPs' } },
     { id: 'llama-2-7b', name: 'Llama 2 7B', lab: 'meta', rel: '2023-07-18', ret: '2024-04-18', phase: 'retired', os: true, desc: 'The previous generation workhorse.', personality: 'Nostalgic', talent: 'Basic instructions', favSpot: 'Graveyard', benchmarks: { MMLU: 45.3, HumanEval: 12.8, MATH: 5.2, GPQA: 10.0, ARC: 53.1, MGSM: 12.4, ELO: 950 }, arch: { params: '7B', type: 'Dense', tokens: '2T', compute: '8.4e22 FLOPs' } },
-    { id: 'gpt-5-rumor', name: 'GPT-5', lab: 'openai', rel: '2025-10-01', ret: null, phase: 'rumored', os: false, desc: 'Highly anticipated next-gen frontier model.', personality: 'Mysterious', talent: 'Unknown', favSpot: 'Shadows', benchmarks: {}, arch: { params: 'Classified', type: 'Classified', tokens: 'Classified', compute: 'Classified' } },
-    { id: 'claude-4-opus', name: 'Claude 4 Opus', lab: 'anthropic', rel: '2025-11-01', ret: null, phase: 'training', os: false, desc: 'Currently absorbing vast amounts of human knowledge.', personality: 'Deep in thought', talent: 'Learning', favSpot: 'Training Silo', benchmarks: {}, arch: { params: 'Classified', type: 'Classified', tokens: 'Classified', compute: 'Classified' } }
+    { id: 'gpt-5-rumor', name: 'GPT-5', lab: 'openai', rel: '2025-10-01', ret: null, phase: 'released', os: false, desc: 'Frontier model, since released. Later GPT lines have shipped past it.', personality: 'Mysterious', talent: 'Unknown', favSpot: 'Shadows', benchmarks: {}, arch: { params: 'Classified', type: 'Classified', tokens: 'Classified', compute: 'Classified' } },
+    { id: 'claude-4-opus', name: 'Claude 4 Opus', lab: 'anthropic', rel: '2025-11-01', ret: null, phase: 'released', os: false, desc: 'Released. Later Claude lines have shipped past it.', personality: 'Deep in thought', talent: 'Learning', favSpot: 'Training Silo', benchmarks: {}, arch: { params: 'Classified', type: 'Classified', tokens: 'Classified', compute: 'Classified' } }
 ];
 
 // ─── EXTENDED ROSTER — fills out the streets (names from the real industry) ──
@@ -142,9 +142,9 @@ export const SUPPLY_CHAIN = {
         { name: 'Intel', node: '18A / 14A', capacity: 'Internal / Test Ramps', packaging: 'Foveros' }
     ],
     accelerators: [
-        { name: 'Nvidia Vera Rubin (R100)', memory: '8x HBM4 (Up to 1TB)', status: 'Sampling (Q3 Mass)', price: '~$8.8M / NVL72 Rack' },
+        { name: 'Nvidia Vera Rubin (R100)', memory: '288GB HBM4 per GPU', status: 'Full Production (Shipping)', price: '~$3.5–4M / NVL72 Rack (est.)' },
         { name: 'Nvidia Blackwell (B200)', memory: '192GB HBM3e', status: 'Volume Production', price: '~$40,000 / GPU' },
-        { name: 'AMD Instinct MI400', memory: 'HBM4', status: 'Sampling', price: 'TBD' }
+        { name: 'AMD Instinct MI400', memory: 'HBM4', status: 'Shipping (Helios racks live)', price: 'TBD' }
     ]
 };
 
@@ -192,7 +192,7 @@ export const BLDS = [
     { id: 'gym', name: 'RLHF Gym', w: 160, fl: 5, emoji: '🏋️', type: 'generic', desc: 'Alignment and human feedback facility. Models train here before release.' },
 
     // ── Lab HQs (Tech District) ──
-    { id: 'bld_o', name: 'OpenAI HQ', w: 200, fl: 8, emoji: '❂', lab: 'openai', type: 'hq', desc: 'Creators of GPT. Home of GPT-4o, o1 and the rumored GPT-5.' },
+    { id: 'bld_o', name: 'OpenAI HQ', w: 200, fl: 8, emoji: '❂', lab: 'openai', type: 'hq', desc: 'Creators of GPT. Home of GPT-4o, o1 and GPT-5, which has since shipped.' },
     { id: 'bld_a', name: 'Anthropic HQ', w: 180, fl: 7, emoji: '✺', lab: 'anthropic', type: 'hq', desc: 'Focusing on Constitutional AI. Home of the Claude family.' },
     { id: 'bld_g', name: 'Google DeepMind', w: 220, fl: 9, emoji: '❖', lab: 'google', type: 'hq', desc: 'Pioneers of Gemini, AlphaFold and TPU pods.' },
     { id: 'bld_m', name: 'Meta AI', w: 190, fl: 6, emoji: '∞', lab: 'meta', type: 'hq', desc: 'Champions of Llama. Weights want to be free.' },
@@ -286,7 +286,7 @@ export const BLDS = [
 
     // ── Port District (2D js/port_zone.js portBlds) ──
     { id: 'port_authority', name: 'Port Authority', w: 140, fl: 3, emoji: '⚓', type: 'generic', desc: 'Singularity City harbor master. Tracks every EUV crate, HBM pallet and GPU rack crossing the quay — more value per container than any cargo in maritime history.' },
-    { id: 'port_customs', name: 'Export Control Office', w: 110, fl: 2, emoji: '🛃', type: 'generic', desc: 'Where the chip war gets bureaucratic. Licenses, end-user checks and tariff stamps for every advanced-node shipment. H200-to-China sales sit in case-by-case limbo; not one chip has shipped.' },
+    { id: 'port_customs', name: 'Export Control Office', w: 110, fl: 2, emoji: '🛃', type: 'generic', desc: 'Where the chip war gets bureaucratic. Licenses, end-user checks and tariff stamps for every advanced-node shipment. Nov 17, 2026: Nvidia stopped shipping licensed H200-class Hopper to China after $2.4B went out last quarter.' },
     { id: 'port_warehouse', name: 'GPU Warehouse', w: 180, fl: 2, emoji: '📦', type: 'warehouse', desc: 'Bonded warehouse holding Vera Rubin racks and Blackwell pallets bound for the Compute District. Insurance won\'t cover a full house — contents rotate out inside 72 hours.' },
     { id: 'port_container', name: 'Container Terminal', w: 160, fl: 1, emoji: '🧱', type: 'warehouse', desc: 'Stacked steel from Kaohsiung, Busan, Rotterdam and Phoenix. HBM4 is the most fought-over cargo on the yard — a 12-high stack clears $600, so a pallet is a house.' },
     { id: 'port_fuel', name: 'Fuel & Gas Depot', w: 120, fl: 1, emoji: '⛽', type: 'warehouse', desc: 'Cryogenic helium spheres and diesel reserves. EUV lithography drinks liquid helium at −269 °C; one supply hiccup idles a $380M scanner.' },
@@ -299,7 +299,7 @@ export const BLDS = [
     // `coal` type — it is the fossil-stack renderer, not a fuel claim.
     { id: 'power_solar', name: 'Solar + Storage', w: 200, fl: 3, emoji: '☀️', type: 'solar', mw: 200, costMWh: 28, desc: 'Photovoltaic farm with grid-scale battery containers — the pattern hyperscalers now pair with every AI campus. 200 MW peak, batteries firming the evening inference ramp.' },
     { id: 'power_wind', name: 'SunZia Wind', w: 160, fl: 5, emoji: '💨', type: 'wind', mw: 150, costMWh: 35, desc: 'Modelled on SunZia, the largest wind project in the Western Hemisphere — New Mexico wind shipped to data-center load over a purpose-built 550-mile HVDC line. 150 MW here, spinning harder in storms.' },
-    { id: 'power_nuclear', name: 'Crane Clean Energy', w: 180, fl: 6, emoji: '☢️', type: 'nuclear', mw: 835, costMWh: 65, desc: 'Three Mile Island Unit 1, restarted by Constellation with every one of its 835 MW sold to Microsoft on a 20-year PPA. The first-ever restart of a retired US reactor, driven entirely by AI demand.' },
+    { id: 'power_nuclear', name: 'Crane Clean Energy', w: 180, fl: 6, emoji: '☢️', type: 'nuclear', mw: 835, costMWh: 65, desc: 'Three Mile Island Unit 1, being restarted by Constellation, with every one of its 835 MW sold to Microsoft on a 20-year PPA. Nov 9, 2026: Constellation said the restart is on schedule for the second half of 2027.' },
     { id: 'power_coal', name: 'Gas Turbine Array', w: 160, fl: 5, emoji: '🔥', type: 'coal', mw: 420, costMWh: 95, desc: 'Modelled on the turbines at xAI\'s Colossus in Memphis — dozens of mobile gas units thrown up faster than the grid could respond. 420 MW, permit-challenged, and very 2026.' },
     { id: 'power_hydro', name: 'Columbia Hydro', w: 200, fl: 5, emoji: '🌊', type: 'dam', mw: 400, costMWh: 42, desc: 'The Columbia River dams that made the Pacific Northwest a data-center mecca. 400 MW of the cheapest, cleanest baseload on the city grid — and the reason Google landed in The Dalles.' },
     { id: 'power_smr', name: 'Hermes 2 SMR', w: 150, fl: 3, emoji: '⚛️', type: 'nuclear', mw: 50, costMWh: 90, desc: 'Kairos Power\'s Hermes 2 at Oak Ridge — the first Gen IV power reactor ever granted a US construction permit. Molten fluoride salt and TRISO pebbles, 50 MW to Google via TVA.' },
@@ -311,9 +311,9 @@ export const BLDS = [
     // Storeys are the honest financial-district skyline: SoftBank is the tallest
     // on the Row by design, and the accelerator is deliberately low-rise.
     { id: 'vcrow_apex', name: 'Andreessen Horowitz', w: 210, fl: 9, emoji: '🅰️', type: 'generic', firm: 'a16z', desc: 'a16z — raising $15B+ across its 2026 fund family, the largest venture fundraise in history. Co-led OpenAI\'s $122B round and led Thinking Machines\' $2B seed.' },
-    { id: 'vcrow_horizon', name: 'Sequoia Capital', w: 190, fl: 8, emoji: '🌲', type: 'generic', firm: 'Sequoia', desc: 'The OG, founded 1972. Led Anthropic\'s $65B Series H at a $965B valuation — the largest private round in history, just ahead of Anthropic\'s IPO filing.' },
+    { id: 'vcrow_horizon', name: 'Sequoia Capital', w: 190, fl: 8, emoji: '🌲', type: 'generic', firm: 'Sequoia', desc: 'The OG, founded 1972. Co-led Anthropic\'s $65B Series H at a $965B valuation. Nov 19, 2026: Anthropic listed on Nasdaq as ANT after pricing at $83.' },
     { id: 'vcrow_thrive', name: 'Thrive Capital', w: 180, fl: 7, emoji: '📈', type: 'generic', firm: 'Thrive', desc: 'Josh Kushner\'s firm. Closed a $10B fund in 2026 — its largest ever — and remains OpenAI\'s most persistent backer at ~$1B a round.' },
-    { id: 'vcrow_foundersfund', name: 'Founders Fund', w: 175, fl: 6, emoji: '🚀', type: 'generic', firm: 'Founders Fund', desc: 'Peter Thiel\'s contrarian fund. Closed $4.5B and rode xAI and Anduril to eleven-figure valuations. Wrote SpaceX and Palantir\'s early checks.' },
+    { id: 'vcrow_foundersfund', name: 'Founders Fund', w: 175, fl: 6, emoji: '🚀', type: 'generic', firm: 'Founders Fund', desc: 'Peter Thiel\'s contrarian fund. Mar 23, 2026: Growth IV reported $6.02B sold on its Form D. Wrote SpaceX and Palantir\'s early checks.' },
     { id: 'vcrow_launchpad', name: 'Y Combinator', w: 180, fl: 3, emoji: '🟧', type: 'generic', firm: 'YC', desc: 'The accelerator. Every batch is now AI-first — $500K for 7%, then Demo Day to the whole Row. Sam Altman ran YC before founding OpenAI.' },
     { id: 'vcrow_mgx', name: 'MGX', w: 185, fl: 8, emoji: '💠', type: 'generic', firm: 'MGX', desc: 'Abu Dhabi\'s sovereign AI fund. A Stargate co-owner and a check in OpenAI\'s $122B round and xAI\'s $20B Series E — nation-scale capital.' },
     { id: 'vcrow_titan', name: 'SoftBank', w: 245, fl: 12, emoji: '🏦', type: 'generic', firm: 'SoftBank Vision Fund', desc: 'The Vision Fund tower — tallest on the Row. Masayoshi Son put $30B into OpenAI and committed 40% of the $500B Stargate joint venture.' },
@@ -611,14 +611,11 @@ export const TRAM_LINES = [
 
 // ─── NEWS (offline fallback headlines — the blimps & newspaper) ──────────────
 export const NEWS = [
-    { headline: 'Nvidia announces next-gen Rubin accelerators', url: '#' },
-    { headline: 'EU AI Act enforcement enters into force', url: '#' },
-    { headline: 'LMSYS Chatbot Arena updates ELO calculation', url: '#' },
-    { headline: 'Researchers discover new jailbreak technique', url: '#' },
-    { headline: 'Compute costs drop 30% year over year', url: '#' },
-    { headline: 'Stargate JV breaks ground on 5GW Abilene site', url: '#' },
-    { headline: 'xAI Colossus 2 comes online at gigawatt scale', url: '#' },
-    { headline: 'Open-weight models close the frontier gap', url: '#' }
+    { headline: 'Anthropic delays its next AI model as Amodei calls for laws to slow the frontier', url: 'https://techcrunch.com/2026/11/30/anthropic-delays-its-next-ai-model-as-amodei-calls-for-laws-to-slow-the-frontier/' },
+    { headline: 'Google gives Gemini the ability to use your Mac for you', url: 'https://techcrunch.com/2026/11/19/google-gives-gemini-the-ability-to-use-your-mac-for-you/' },
+    { headline: "Nvidia isn't selling any more AI chips to China", url: 'https://www.theverge.com/tech/1036445/nvidia-h200-ai-chips-china-stop-selling' },
+    { headline: 'OpenAI rolls out new business profiles, making ChatGPT just a little bit more like Google', url: 'https://techcrunch.com/2026/11/10/openai-rolls-out-new-business-profiles-making-chatgpt-just-a-little-bit-more-like-google/' },
+    { headline: 'Meta releases Muse Ember, a new lightweight model for agent execution', url: 'https://techcrunch.com/2026/11/09/meta-releases-muse-ember-a-new-lightweight-model-for-agent-execution/' }
 ];
 
 // ─── CITIZEN LIFE ────────────────────────────────────────────────────────────

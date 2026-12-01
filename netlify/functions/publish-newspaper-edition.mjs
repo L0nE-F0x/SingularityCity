@@ -100,7 +100,7 @@ async function fetchLiveNews() {
     const feeds = [
         { url: 'https://techcrunch.com/category/artificial-intelligence/feed/', source: 'TechCrunch' },
         { url: 'https://www.theverge.com/rss/ai-artificial-intelligence/index.xml', source: 'The Verge' },
-        { url: 'https://venturebeat.com/category/ai/feed/', source: 'VentureBeat' },
+        { url: 'https://feeds.feedburner.com/venturebeat/SZYF', source: 'VentureBeat' },
         { url: 'https://arstechnica.com/tag/ai/feed/', source: 'Ars Technica' }
     ];
     const results = await Promise.all(feeds.map(f => fetchRSSFeed(f.url, f.source)));

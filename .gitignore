@@ -45,3 +45,6 @@ first-person/tests/chrome-nan-profile/
 # threejsassets download key — never commit
 .tja_key
 **/.tja_key
+
+# Local Netlify folder
+.netlify
