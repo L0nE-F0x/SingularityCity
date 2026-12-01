@@ -517,7 +517,7 @@ const FIRMS = {
     },
     vcrow_foundersfund: {
         firm: 'Founders Fund', glyph: '🚀', accent: 0x38bdf8, css: '#38bdf8',
-        tagline: 'WE WANTED FLYING CARS', aum: '$4.5B',
+        tagline: 'WE WANTED FLYING CARS', aum: '$58.9B gross',
         portfolio: [{ name: 'SpaceX', sub: 'first check', stat: '$350B' },
         { name: 'Anduril', sub: 'seed', stat: '$28B', col: '#22d3ee' },
         { name: 'xAI', sub: 'Series E', stat: '$20B', col: '#4ade80' }]
@@ -531,7 +531,7 @@ const FIRMS = {
     },
     vcrow_mgx: {
         firm: 'MGX', glyph: '💠', accent: 0xc9a227, css: '#c9a227',
-        tagline: 'ABU DHABI · NATION SCALE', aum: 'sovereign',
+        tagline: 'ABU DHABI · NATION SCALE', aum: '$49B Fund I',
         portfolio: [{ name: 'Stargate', sub: 'co-owner', stat: '$500B' },
         { name: 'OpenAI', sub: 'round', stat: '$122B', col: '#22d3ee' },
         { name: 'xAI', sub: 'Series E', stat: '$20B', col: '#4ade80' }]

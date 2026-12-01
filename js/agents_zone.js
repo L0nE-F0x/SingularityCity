@@ -137,7 +137,7 @@ const AGENT_FRAMEWORKS = {
         founded: '2019',
         product: 'n8n workflow automation + AI nodes',
         milestone:
-            'May 2026: SAP invested at a $5.2B valuation — double the Oct 2025 Series C mark — to embed n8n in Joule Studio; n8n 3.0 beta followed Oct 27.',
+            'May 2026: SAP invested at a $5.2B valuation — double the Oct 2025 Series C mark — to embed n8n in Joule Studio. Stable is 2.49.9 as of Nov 30, 2026; the Oct 27 n8n 3.0 beta is not the stable release.',
         facts: [
             'Native AI-agent nodes drop autonomous decisions into any workflow',
             '500+ native integrations connect agents to the rest of the software stack',

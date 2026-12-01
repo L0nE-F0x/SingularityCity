@@ -35,7 +35,7 @@ const BASELINE = {
     mistral:    { total: 6700,   valuation: 24000,  rounds: 'Series C €1.7B at €12B → Series D €3B at €21B+',          aliases: ['mistral'] },
     cohere:     { total: 1500,   valuation: 20500,  rounds: 'Series D $500M → Oct 2026: Series E at ~$20.5B',            aliases: ['cohere'] },
     inflection: { total: 1525,   valuation: 4000,   rounds: 'Microsoft $1.3B → pivot to enterprise',                     aliases: ['inflection ai', 'inflection.ai'] },
-    stability:  { total: 350,    valuation: 1200,   rounds: 'Series A $150M → 2024 recap → Aug 2026: $76M Series B',     aliases: ['stability ai', 'stability.ai'] },
+    stability:  { total: 232,    valuation: 1200,   rounds: 'Series A $150M → 2024 recap → Aug 25, 2026: $76M Series B; $232M under current leadership since June 2024', aliases: ['stability ai', 'stability.ai'] },
     adept:      { total: 415,    valuation: 1000,   rounds: 'Series B $350M → Amazon licensing deal',                     aliases: ['adept ai'] },
 };
 
