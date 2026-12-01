@@ -46,7 +46,7 @@ const SUPPLY_CHAIN = {
     accelerators: [
         {
             name: 'Nvidia Vera Rubin (R100)',
-            memory: '8x HBM4 (Up to 1TB)',
+            memory: '288GB HBM4 per GPU',
             status: 'Full Production (Shipping)',
             price: '~$3.5–4M / NVL72 Rack (est.)',
         },
@@ -56,7 +56,7 @@ const SUPPLY_CHAIN = {
             status: 'Volume Production',
             price: '~$40,000 / GPU',
         },
-        { name: 'AMD Instinct MI400', memory: 'HBM4', status: 'In Production (Helios)', price: 'TBD' },
+        { name: 'AMD Instinct MI400', memory: 'HBM4', status: 'Shipping (Helios racks live)', price: 'TBD' },
     ],
 };
 
@@ -299,29 +299,29 @@ const CHAT_MSGS = {
 
 const NEWS = [
     {
-        headline: 'Anthropic files S-1 with the SEC for proposed initial public offering',
-        url: 'https://www.anthropic.com/news/s1-sec',
-        source: 'Anthropic',
-    },
-    {
-        headline: 'Gemini 4 Argon is now available for everyone',
-        url: 'https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-argon/',
-        source: 'Google',
-    },
-    {
-        headline: 'OpenAI launches GPT-6.1 Terra with 3x faster AI agents, 50% lower pricing',
-        url: 'https://www.bleepingcomputer.com/news/artificial-intelligence/openai-launches-gpt-61-terra-with-3x-faster-ai-agents-50-percent-lower-pricing/',
-        source: 'BleepingComputer',
-    },
-    {
-        headline: 'Judge allows NAACP lawsuit over xAI data center pollution to move forward',
-        url: 'https://techcrunch.com/2026/10/31/judge-allows-naacp-lawsuit-over-xai-data-center-pollution-to-move-forward/',
+        headline: 'Anthropic delays its next AI model as Amodei calls for laws to slow the frontier',
+        url: 'https://techcrunch.com/2026/11/30/anthropic-delays-its-next-ai-model-as-amodei-calls-for-laws-to-slow-the-frontier/',
         source: 'TechCrunch',
     },
     {
-        headline: "Google's satellite AI server transmits its first response to Earth",
-        url: 'https://www.theverge.com/tech/1023528/google-project-suncatcher-ai-satellite-transmission',
+        headline: 'Google gives Gemini the ability to use your Mac for you',
+        url: 'https://techcrunch.com/2026/11/19/google-gives-gemini-the-ability-to-use-your-mac-for-you/',
+        source: 'TechCrunch',
+    },
+    {
+        headline: "Nvidia isn't selling any more AI chips to China",
+        url: 'https://www.theverge.com/tech/1036445/nvidia-h200-ai-chips-china-stop-selling',
         source: 'The Verge',
+    },
+    {
+        headline: 'OpenAI rolls out new business profiles, making ChatGPT just a little bit more like Google',
+        url: 'https://techcrunch.com/2026/11/10/openai-rolls-out-new-business-profiles-making-chatgpt-just-a-little-bit-more-like-google/',
+        source: 'TechCrunch',
+    },
+    {
+        headline: 'Meta releases Muse Ember, a new lightweight model for agent execution',
+        url: 'https://techcrunch.com/2026/11/09/meta-releases-muse-ember-a-new-lightweight-model-for-agent-execution/',
+        source: 'TechCrunch',
     },
 ];
 

@@ -8,7 +8,9 @@ export const RSS_FEEDS = [
     // Live news ticker (API.fetchLiveNews) + AI events calendar (API.fetchAIEvents)
     'https://techcrunch.com/category/artificial-intelligence/feed/',
     'https://www.theverge.com/rss/ai-artificial-intelligence/index.xml',
-    'https://venturebeat.com/category/ai/feed/',
+    // Direct venturebeat.com category feeds return 429/502 (Vercel checkpoint).
+    // FeedBurner SZYF is the AI feed that still returns items.
+    'https://feeds.feedburner.com/venturebeat/SZYF',
     'https://arstechnica.com/tag/ai/feed/',
     // VC deal flow (API.fetchVCDealsRSS)
     'https://techcrunch.com/category/venture/feed/',

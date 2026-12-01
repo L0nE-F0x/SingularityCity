@@ -21,6 +21,39 @@ const LAB_TICKER_FALLBACKS = {
     anthropic: 'ANT', // Nasdaq IPO: Nov 19, 2026
 };
 
+// The founders table is SELECT-only for the anon key, and the Netlify
+// service-role value is not a usable Supabase key, so these role changes
+// cannot be written there yet. Apply them on the way in, and only when the
+// stored name is still the old one — a later database update wins.
+function applyFounderCorrections(list) {
+    if (!Array.isArray(list)) return list;
+    return list.map((f) => {
+        if (!f || !f.name) return f;
+        if (f.name === 'Tim Cook' && (f.lab === 'apple' || f.lab == null)) {
+            return Object.assign({}, f, {
+                name: 'John Ternus',
+                role: 'CEO',
+                fact: 'CEO since September 1, 2026. Tim Cook became executive chairman the same day.',
+            });
+        }
+        if (f.name === 'Emad Mostaque' && (f.lab === 'stability' || f.lab == null)) {
+            return Object.assign({}, f, {
+                name: 'Prem Akkaraju',
+                role: 'CEO',
+                fact: 'CEO since June 25, 2024. Emad Mostaque resigned on March 23, 2024.',
+            });
+        }
+        if (f.name === 'Tang Jie' && (f.lab === 'zhipu_ai' || f.lab === 'zhipu')) {
+            return Object.assign({}, f, {
+                name: 'Zhang Peng',
+                role: 'CEO',
+                fact: 'CEO of Zhipu (Z.ai). Co-founder Tang Jie is chief scientist.',
+            });
+        }
+        return f;
+    });
+}
+
 const API = {
     liveNews: [],
     regulationNews: [],
@@ -136,7 +169,7 @@ const API = {
             for (const [id, sym] of Object.entries(LAB_TICKER_FALLBACKS)) {
                 if (LABS[id] && !LABS[id].ticker) LABS[id].ticker = sym;
             }
-            REAL_FOUNDERS = c.founders || [];
+            REAL_FOUNDERS = applyFounderCorrections(c.founders || []);
             if (!window.COMPUTE_DATA) window.COMPUTE_DATA = {};
             window.COMPUTE_DATA.clusters = c.clusters || [];
             window.BLDS = c.blds;
@@ -211,13 +244,15 @@ const API = {
                 };
             });
 
-            REAL_FOUNDERS = foundersRes.data.map((f) => ({
-                lab: f.lab_id,
-                name: f.name,
-                role: f.role,
-                fact: f.fact,
-                color: hexOr(f.color, '#64748b'),
-            }));
+            REAL_FOUNDERS = applyFounderCorrections(
+                foundersRes.data.map((f) => ({
+                    lab: f.lab_id,
+                    name: f.name,
+                    role: f.role,
+                    fact: f.fact,
+                    color: hexOr(f.color, '#64748b'),
+                }))
+            );
 
             if (!window.COMPUTE_DATA) window.COMPUTE_DATA = {};
             window.COMPUTE_DATA.clusters = computeRes.data.map((c) => ({
@@ -1362,7 +1397,7 @@ const API = {
         const allFeeds = [
             { url: 'https://techcrunch.com/category/artificial-intelligence/feed/', source: 'TechCrunch' },
             { url: 'https://www.theverge.com/rss/ai-artificial-intelligence/index.xml', source: 'The Verge' },
-            { url: 'https://venturebeat.com/category/ai/feed/', source: 'VentureBeat' },
+            { url: 'https://feeds.feedburner.com/venturebeat/SZYF', source: 'VentureBeat' },
             { url: 'https://arstechnica.com/tag/ai/feed/', source: 'Ars Technica' },
         ];
 
@@ -1763,7 +1798,7 @@ const API = {
     async fetchAIEvents() {
         const feeds = [
             { url: 'https://techcrunch.com/category/artificial-intelligence/feed/', source: 'TechCrunch' },
-            { url: 'https://venturebeat.com/category/ai/feed/', source: 'VentureBeat' },
+            { url: 'https://feeds.feedburner.com/venturebeat/SZYF', source: 'VentureBeat' },
         ];
 
         // Keywords that indicate an event/conference/summit (not just news articles)
@@ -2757,6 +2792,7 @@ Respond with ONLY minified JSON, no markdown:
             'claude haiku 5.5',
             'claude fable 5',
             'claude fable 5.1',
+            'claude fable 5.2',
             'claude 3.5 sonnet',
             'claude 3.5 haiku',
             'claude 3 opus',
@@ -2802,6 +2838,8 @@ Respond with ONLY minified JSON, no markdown:
             'gpt-6.1 sol pro',
             'gpt-6.1 terra',
             'gpt-6.1 terra pro',
+            'gpt-6.2 sol',
+            'gpt-6.2 astra',
             'o1',
             'o1-mini',
             'o1-pro',
@@ -2827,6 +2865,9 @@ Respond with ONLY minified JSON, no markdown:
             'gemini 3.1 flash lite',
             'gemini 3.8 flash',
             'gemini 4 argon',
+            'gemini 4 carbon',
+            'gemini 4 hydrogen',
+            'gemini 4 neon',
             'gemma 3',
             'gemma 2',
             'gemma 7b',
@@ -2852,6 +2893,10 @@ Respond with ONLY minified JSON, no markdown:
             'llama 3',
             'llama 2',
             'codellama',
+            'muse spark',
+            'muse glimmer',
+            'muse wonder',
+            'muse ember',
             // DeepSeek
             'deepseek-r1',
             'deepseek r1',
@@ -2884,6 +2929,7 @@ Respond with ONLY minified JSON, no markdown:
             'qwen audio',
             'qwen coder',
             'qwen math',
+            'qwen4-max',
             // Microsoft
             'phi-4',
             'phi 4',
@@ -2895,6 +2941,7 @@ Respond with ONLY minified JSON, no markdown:
             'phi-3.5',
             'phi 3.5',
             'phi silica',
+            'aion 1.0 instruct',
             // Mistral
             'mistral 3',
             'mistral large',
@@ -2973,6 +3020,7 @@ Respond with ONLY minified JSON, no markdown:
             'ernie 4',
             'ernie bot',
             'ernie x1',
+            'ernie 5.5 flash preview',
             'glm-4',
             'glm 4',
             'glm-4-plus',
@@ -3002,11 +3050,14 @@ Respond with ONLY minified JSON, no markdown:
             'hunyuan turbo',
             'hunyuan video',
             'hunyuan dit',
+            'hy4',
+            'hy4 flash',
             'step-1',
             'step-2',
             'step-3',
             'step-3.5',
             'step-3.5-flash',
+            'step-5',
             'step3',
             'step3-vl',
             'step3-vl-10b',
@@ -3280,6 +3331,9 @@ Respond with ONLY minified JSON, no markdown:
             // Inception Labs
             'mercury',
             'mercury coder',
+            // Thinking Machines
+            'inkling 2 small',
+            'inkling 2 mini',
             // Xiaomi
             'mimo',
             'milm',

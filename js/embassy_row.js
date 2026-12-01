@@ -24,7 +24,7 @@ const EmbassyRow = {
             framework: "America's AI Action Plan (2025) · NIST AI RMF · pro-innovation EO",
             stance: 'Deregulatory pivot: EO 14110 rescinded (2025) for an AI-dominance agenda; Dec 2025 EO 14365 targets state AI laws. H200 sales to China are licensed case-by-case with a 25% tariff, but Beijing restricted purchases — Nvidia says only a fraction shipped.',
             milestone:
-                'Oct 20, 2026: DHS ordered federal civilian agencies to stop buying DeepSeek and remove all DeepSeek-based tech — three weeks after EO 14434 told the executive branch to say "Super Intelligence" in place of "AI."',
+                'Nov 19, 2026: a BIS interim final rule took effect, requiring licences for overseas data centers that supply large compute to Country Group D:5 or Macau firms, plus new licences for Indonesia, Malaysia, Singapore, Thailand and Brazil. It calls the chips "Super Intelligence." Comments close Jan 19, 2027.',
             labs: ['OpenAI', 'Anthropic', 'Google DeepMind', 'Meta AI', 'xAI / SpaceX', 'Microsoft'],
             desc: 'United States of America. The dominant hub of frontier AI. The 2025 administration tore up the prior executive order for a deregulatory, "win the AI race" agenda — voluntary commitments over a comprehensive AI act, backed by chip export controls.',
         },
@@ -42,7 +42,7 @@ const EmbassyRow = {
             framework: 'Interim Measures for Generative AI · AI content-labeling rules (2025)',
             stance: 'Strict pre-market registration and security assessments; content aligned with core socialist values. Now countering US chip curbs with its own gallium & rare-earth export licenses and a domestic-silicon push.',
             milestone:
-                'Oct 16, 2026: MOFCOM and MOST published draft export controls on 40 technologies in AI, biomedicine and solar — including frontier-model weights — with interim pre-export registration; comments close Nov 15. Days later DeepSeek shipped V4.1-Flash-1017.',
+                'Oct 16, 2026: MOFCOM and MOST published draft export controls on 40 technologies in AI, biomedicine and solar — including frontier-model weights — with interim pre-export registration; comments closed Nov 15. Days later DeepSeek shipped V4.1-Flash-1017.',
             labs: ['DeepSeek', 'Alibaba Qwen', 'Moonshot (Kimi)', 'Baidu Ernie', 'Tencent Hunyuan', 'Zhipu'],
             desc: "People's Republic of China. The world's second AI superpower. Rapid open-weight releases (DeepSeek, Qwen, Kimi) despite US export controls — and an increasingly muscular counter using its grip on critical minerals.",
         },
@@ -60,7 +60,7 @@ const EmbassyRow = {
             framework: 'EU AI Act · GPAI Code of Practice · Digital Omnibus (2026)',
             stance: 'World-first comprehensive AI law. GPAI obligations for >10^25-FLOP models went live Aug 2025; a Digital Omnibus formally adopted Jun 29, 2026 pushed high-risk compliance deadlines to Dec 2027 (standalone) / Aug 2028 (embedded) to ease competitiveness worries.',
             milestone:
-                "Oct 5, 2026: OpenAI said it will invisibly watermark ChatGPT and Codex text in the EU only, to meet the AI Act's Aug 2 transparency rules — as the AI Office sent its first formal GPAI information requests.",
+                'Nov 25, 2026: the Commission published guidelines on the AI Act’s Article 50 transparency duties — chatbot disclosure, machine-readable marks and deepfake labels — which have applied since Aug 2.',
             labs: ['Mistral', 'Black Forest Labs', 'Kyutai', 'Aleph Alpha', 'Helsing'],
             desc: "European Union. The world's first jurisdiction with a comprehensive horizontal AI law. The AI Act bans social scoring and untargeted biometric scraping and imposes transparency duties on foundation models — now balancing enforcement against a competitiveness push.",
         },
@@ -78,7 +78,7 @@ const EmbassyRow = {
             framework: 'Pro-innovation principles · Bletchley/Seoul/Paris summit lineage',
             stance: 'Sector-led, principles-based. Still no statutory AI act — the renamed AI Security Institute runs pre-deployment evaluations of frontier models by agreement, with a sharper focus on national-security risk.',
             milestone:
-                "Oct 24, 2026: the Budget gave the AI Security Institute an extra £120M and launched a £300M AI Biosecurity Lab backed by OpenAI and Anthropic credits — while May's King's Speech again carried no AI bill.",
+                'Nov 30, 2026: Prime Minister Andy Burnham told the Liaison Committee humans must stay in control of AI, stood up an AI Cabinet Committee he will chair, and said the UK’s G20 presidency will seek a “Manchester Compact.” AISI briefed him the day before.',
             labs: ['Google DeepMind', 'Isomorphic Labs', 'Wayve', 'Synthesia', 'ElevenLabs', 'Stability AI'],
             desc: "United Kingdom. Host of the inaugural AI Safety Summit at Bletchley Park (2023) and home of the world's first government AI evaluation body. London anchors DeepMind — the lab with the longest continuous history at the AGI frontier.",
         },
@@ -96,7 +96,7 @@ const EmbassyRow = {
             framework: 'IndiaAI Mission (₹10,372 crore) · Responsible AI guidelines',
             stance: 'Pro-innovation, non-binding principles. Heavy state subsidy of GPU compute and Indian-language foundation models; positioning as the neutral convener of the global AI-governance conversation.',
             milestone:
-                'Feb 16–21, 2026: India hosted the AI Impact Summit — 88 countries and organisations adopted the non-binding New Delhi Declaration on AI Impact, with $250B+ in infrastructure commitments announced.',
+                'Feb 16–21, 2026: India hosted the AI Impact Summit — 88 countries and organisations adopted the non-binding New Delhi Declaration on AI Impact, with $250B+ in infrastructure commitments announced. Switzerland will host the next one in Geneva in the first half of 2027.',
             labs: ['Sarvam AI', 'Krutrim', 'Soket AI', 'Yellow.ai', 'CoRover'],
             desc: 'Republic of India. The largest pool of ML engineering talent on earth. National strategy emphasises multilingual capability across 22 official languages, subsidized GPU access, and having hosted the Feb 2026 AI Impact Summit.',
         },

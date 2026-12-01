@@ -67,7 +67,7 @@ const PowerZone = {
             offtaker: 'Microsoft (20-yr PPA, 100%)',
             online: 'Restart on track for 2027',
             milestone:
-                'Sep 2026: NRC issued its final environmental assessment and finding of no significant impact for the Crane/TMI Unit 1 restart — Constellation says the 2027 restart remains ahead of schedule.',
+                'Nov 9, 2026: Constellation said the Crane/TMI Unit 1 restart is on schedule for the second half of 2027, ahead of plan — fuel and transformers are on site, and the NRC issued its final environmental finding in Sep.',
             facts: [
                 'First-ever restart of a retired US nuclear plant, driven entirely by AI demand',
                 'Jun 2026: FERC granted the interconnection waiver keeping the restart on schedule',

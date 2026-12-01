@@ -44,10 +44,11 @@ export const BANS = [
     {
         id: 'deepseek_govt',
         label: 'Government Device Ban',
-        authority: 'AU · CZ · DE · U.S. federal + states',
-        scope: { countries: ['AU', 'CZ', 'DE', 'US'] },
+        authority: 'AU · CZ · U.S. federal',
+        scope: { countries: ['AU', 'CZ', 'US'] }, // DE omitted: 2025 app-store request, not a device ban.
         reason: 'Banned from government devices in your jurisdiction over data-security concerns.',
         source: 'https://www.federalregister.gov/documents/2026/10/20/2026-21447/notice-of-order-regarding-exclusion-and-removal-of-deepseek-products-from-federal-civilian-executive',
+        until: '2027-06-01',
         test: (m) => m.lab === 'deepseek' || /deepseek/i.test(m.name || '')
     },
     {
@@ -55,8 +56,9 @@ export const BANS = [
         label: 'Turkey (Court Order)',
         authority: 'Republic of Türkiye',
         scope: { countries: ['TR'] },
-        reason: 'A Turkish court blocked access to Grok content (Jul 2025) over responses insulting Erdoğan and Atatürk.',
+        reason: 'A Turkish court blocked access to Grok content (Jul 2025) over responses insulting Erdoğan and Atatürk. Not reconfirmed as a nationwide block as of Dec 2026.',
         source: 'https://www.cyprus-mail.com/2025/07/09/turkey-blocks-xs-grok-content-for-alleged-insults-to-erdogan-religious-values',
+        until: '2026-07-09', // one year after the order; already past, so the seed releases instead of detaining forever
         test: (m) => /\bgrok\b/i.test(m.name || '') || /grok/i.test(m.id || '')
     }
 ];

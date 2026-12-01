@@ -29,8 +29,8 @@ const SUPABASE_KEY = process.env.SUPABASE_SERVICE_KEY;
 // aliases: lowercased name fragments used to attribute a headline to a lab.
 // Values are $ millions.
 const BASELINE = {
-    openai:     { total: 179000, valuation: 852000, rounds: 'YC → Microsoft $13B → SoftBank → $122B round at $852B → Oct 2026: talks cut to $20B', aliases: ['openai'] },
-    anthropic:  { total: 83000,  valuation: 965000, rounds: 'Google → Amazon $8B → Series H $65B at $965B → S-1 filed (Nasdaq: ANT)', aliases: ['anthropic'] },
+    openai:     { total: 190000, valuation: 1250000, rounds: 'YC → Microsoft $13B → SoftBank → $122B round at $852B → Nov 6, 2026: ~$11B first close at a reported $1.25T', aliases: ['openai'] },
+    anthropic:  { total: 83000,  valuation: 965000, rounds: 'Google → Amazon $8B → Series H $65B at $965B → Nov 19, 2026: listed Nasdaq ANT, priced $83', aliases: ['anthropic'] },
     xai:        { total: 32000,  valuation: 250000, rounds: 'Series E $20B at $230B → merged into SpaceX at $250B',      aliases: ['xai', 'x.ai'] },
     mistral:    { total: 6700,   valuation: 24000,  rounds: 'Series C €1.7B at €12B → Series D €3B at €21B+',          aliases: ['mistral'] },
     cohere:     { total: 1500,   valuation: 20500,  rounds: 'Series D $500M → Oct 2026: Series E at ~$20.5B',            aliases: ['cohere'] },

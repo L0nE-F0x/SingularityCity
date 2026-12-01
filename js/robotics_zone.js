@@ -22,7 +22,7 @@ const ROBOTICS_COMPANIES = {
             '10,000 unique parts on an all-new production line',
             'Fremont targets a 1M/yr run-rate; the Giga Texas line aims at 10M/yr',
             'Musk: initial output "quite slow… literally impossible to predict"',
-            'Consumer availability has slipped to roughly end of 2027',
+            'First deliveries to outside companies are aimed at roughly end-2027; home robots come later',
         ],
         desc: "The volume play. Optimus V3 enters production on Fremont's old Model S/X line, chasing a million units a year.",
     },
@@ -55,7 +55,7 @@ const ROBOTICS_COMPANIES = {
         founded: '1992',
         program: 'Electric Atlas for Hyundai factories + DeepMind research',
         milestone:
-            "Oct 7, 2026: ex-Amazon AGI chief Rohit Prasad took over as CEO — two weeks after Atlas began training on real car parts at Hyundai's new Metaplant application center in Georgia.",
+            'Nov 17, 2026: GlobalFoundries became the first customer outside the auto industry to evaluate Atlas — on-site testing at its chip fabs starts in early 2027, six weeks after ex-Amazon AGI chief Rohit Prasad took over as CEO.',
         facts: [
             'The all-electric Atlas debuted an upgrade at CES 2026',
             'Parent Hyundai puts Atlas to work in its own car plants first',
@@ -74,7 +74,7 @@ const ROBOTICS_COMPANIES = {
         founded: '2015',
         program: 'RoboFab factory + warehouse Robots-as-a-Service',
         milestone:
-            "Oct 13, 2026: the SEC declared Agility's $2.5B SPAC with Churchill Capital XI effective — shareholders vote Nov 2, with Nasdaq trading as AGLT expected in November.",
+            'Nov 5, 2026: Agility began trading on Nasdaq as AGLT, a day after closing its $2.5B SPAC with Churchill Capital XI — over 84% of votes cast backed the deal, which raised about $465M before expenses.',
         facts: [
             'Sep 15, 2026: unveiled Digit 5 — lifts 50 lb and works cage-free beside people; early access starts H1 2027',
             'Digit now runs at 9 customer sites (Schaeffler, GXO, Toyota, Mercado Libre) with 65,000+ operating hours',
@@ -111,7 +111,7 @@ const ROBOTICS_COMPANIES = {
         founded: '2016',
         program: 'Apollo 2 + Google DeepMind Gemini Robotics data engine',
         milestone:
-            'Jun 30, 2026: Apollo 2 unveiled at the expanded Robot Park in Austin — in biped AND wheeled-base versions.',
+            'Nov 12, 2026: GXO signed a letter of intent to roll out up to 1,000 Apollo humanoids over four years, starting in North America in late 2027 — if trials hit their KPIs.',
         facts: [
             "Apollo data trains Google DeepMind's Gemini Robotics models",
             'Closed a $935M Series A; deployed with Mercedes-Benz',
@@ -129,7 +129,7 @@ const ROBOTICS_COMPANIES = {
         founded: '2016',
         program: 'Mass-market agile humanoids (G1/H2) + IPO run',
         milestone:
-            "Aug 19, 2026: Unitree debuted on the STAR Market (ticker 688836) after pricing at ¥150.80 — shares opened up 629% and closed ~460% higher, making it China's first listed humanoid-robot maker.",
+            'Aug 19, 2026: Unitree debuted on the STAR Market (ticker 688836) after pricing at ¥150.80 — shares opened up 629% and closed ~460% higher, the first humanoid-robot maker to list in mainland China.',
         facts: [
             'Filed Mar 20, 2026 and cleared the CSRC in 104 days — a record-fast STAR Market review',
             'Feb 2026: a fleet of G1s performed a fully autonomous kung-fu routine on Chinese national TV',
@@ -137,7 +137,7 @@ const ROBOTICS_COMPANIES = {
             'G1 starts around $16K — the price disruptor',
             'H2 pushes dynamic agility: flips, spins and recovery from shoves',
         ],
-        desc: 'The volume disruptor. Kung-fu G1 fleets, $16K price tags and more humanoids shipped than anyone else.',
+        desc: 'The volume disruptor. Kung-fu G1 fleets, $16K price tags and more than a quarter of all humanoids shipped worldwide.',
     },
     ubtech: {
         name: 'UBTech',
@@ -149,7 +149,7 @@ const ROBOTICS_COMPANIES = {
         founded: '2012',
         program: 'Industrial humanoids with autonomous battery hot-swap',
         milestone:
-            'Aug 28, 2026: H1 results — 921 full-size humanoids sold (up ~20×) for ¥590M in humanoid revenue (+1,445%), against a 10,000-unit production target for 2026.',
+            'Nov 29, 2026: unveiled Walker S3, a new-generation industrial humanoid on a 2,070-TOPS compute platform — after H1 results showed 921 full-size humanoids sold (up ~20×) against a 10,000-unit 2026 production target.',
         facts: [
             'Walker S2 entered mass production with orders past ¥800M (~$112M) — hundreds delivered to factory lines',
             'Walker S2 swaps its own battery — 24/7 shifts, no humans needed',

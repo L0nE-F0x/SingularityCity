@@ -417,6 +417,14 @@ const HumanAvatar = {
             suit: false,
             shirt: 0x581c87,
         },
+        'Prem Akkaraju': {
+            skin: 0xd19867,
+            hair: 0x1a1008,
+            glasses: false,
+            beard: false,
+            suit: true,
+            shirt: 0x1e1b4b,
+        },
         'Aidan Gomez': {
             skin: 0xfdd7b0,
             hair: 0x2a1a0e,
@@ -433,6 +441,14 @@ const HumanAvatar = {
             suit: false,
             shirt: 0x525252,
         }, // silver hair
+        'John Ternus': {
+            skin: 0xfdd7b0,
+            hair: 0x4a3728,
+            glasses: false,
+            beard: false,
+            suit: false,
+            shirt: 0x1c1c1e,
+        },
         'Arvind Krishna': {
             skin: 0xd19867,
             hair: 0x1a1008,
@@ -472,6 +488,14 @@ const HumanAvatar = {
             beard: false,
             suit: true,
             shirt: 0x14213d,
+        },
+        'Zhang Peng': {
+            skin: 0xe8b68a,
+            hair: 0x1a1008,
+            glasses: false,
+            beard: false,
+            suit: true,
+            shirt: 0x0f2744,
         },
     },
 
