@@ -2448,6 +2448,17 @@ Terminal.Data = (function () {
                 url: p.url || (id ? 'https://arxiv.org/abs/' + id : ''),
             };
         });
+        const arxivMeta = {
+            status:
+                typeof API !== 'undefined' && API.arxivStatus
+                    ? API.arxivStatus
+                    : arxiv.length > 0
+                      ? 'live'
+                      : 'idle',
+            source: typeof API !== 'undefined' && API.arxivSource ? API.arxivSource : '',
+            error: typeof API !== 'undefined' && API.arxivError ? API.arxivError : '',
+            fetchedAt: typeof API !== 'undefined' && API.arxivFetchedAt ? API.arxivFetchedAt : 0,
+        };
 
         // 2. Conferences
         const now = new Date();
@@ -2570,6 +2581,7 @@ Terminal.Data = (function () {
 
         return {
             arxiv,
+            arxivMeta,
             conferences,
             events,
             cloudEvents,

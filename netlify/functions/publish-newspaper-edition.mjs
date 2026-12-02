@@ -17,6 +17,7 @@
 // ════════════════════════════════════════════════════════════════
 
 import { AI_TITLE_RE } from './_shared/ai-keywords.mjs';
+import { fetchArxivPaperList } from './_shared/arxiv-papers.mjs';
 
 const SUPABASE_URL = process.env.SUPABASE_URL;
 const SUPABASE_KEY = process.env.SUPABASE_SERVICE_KEY;
@@ -107,25 +108,16 @@ async function fetchLiveNews() {
     return results.flat();
 }
 
-// arXiv Atom feed — parsed via simple regex (no DOMParser in Node).
-// Atom <entry> blocks contain <title>, <id>, and <published>; we extract those
-// without bringing in a full XML library.
+// arXiv Atom feed (rss.arxiv.org) with Hugging Face Daily Papers fallback for
+// Sunday/weekend editions when arXiv publishes no new mailings.
 async function fetchArxivPapers() {
     try {
-        const r = await fetch(
-            'https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.LG+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&max_results=10',
-            { signal: AbortSignal.timeout(12000) }
-        );
-        if (!r.ok) return [];
-        const xml = await r.text();
-        const entries = xml.match(/<entry>[\s\S]*?<\/entry>/g) || [];
-        return entries.map(entry => {
-            const title = (entry.match(/<title>([\s\S]*?)<\/title>/) || [])[1]?.trim().replace(/\s+/g, ' ');
-            const idUrl = (entry.match(/<id>([\s\S]*?)<\/id>/) || [])[1]?.trim() || '';
-            const id = idUrl.split('/abs/').pop() || '';
-            const published = (entry.match(/<published>([\s\S]*?)<\/published>/) || [])[1]?.split('T')[0] || '';
-            return { title, id, published };
-        }).filter(p => p.title);
+        const { papers } = await fetchArxivPaperList({ limit: 10 });
+        return papers.map((p) => ({
+            title: p.title,
+            id: p.id,
+            published: p.published,
+        }));
     } catch (e) {
         console.warn('[arXiv] fetch failed:', e.message);
         return [];

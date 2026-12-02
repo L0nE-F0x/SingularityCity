@@ -40,6 +40,15 @@ with open(os.path.join(ROOT, 'netlify', 'functions', '_shared', 'rss-feeds.mjs')
 _rss_cache = {}
 _rss_lock = threading.Lock()
 
+# /api/arxiv mirrors netlify/functions/arxiv.mjs (rss.arxiv.org Atom primary,
+# Hugging Face Daily Papers fallback for weekends/holidays/outages).
+_ARXIV_ATOM_URL = 'https://rss.arxiv.org/atom/cs.AI+cs.LG+cs.CL'
+_HF_PAPERS_URL = 'https://huggingface.co/api/daily_papers?limit=40'
+_ARXIV_CATS = ('cs.AI', 'cs.LG', 'cs.CL')
+_ARXIV_TTL = 1800
+_arxiv_cache = {'ts': 0.0, 'source': '', 'papers': []}
+_arxiv_lock = threading.Lock()
+
 
 def _rss_text(raw):
     """Element body -> markup: CDATA literal, the rest entity-decoded."""
@@ -119,6 +128,217 @@ class _SameHostRedirect(urllib.request.HTTPRedirectHandler):
 _rss_opener = urllib.request.build_opener(_SameHostRedirect)
 
 
+def _arxiv_infer_cat(title, summary=''):
+    hay = f'{title or ""} {summary or ""}'.lower()
+    if re.search(r'\b(language models?|llms?|tokens?|prompts?|prompting|translations?|dialogues?|nlp|speech|chat|rag|instructions?|decoding|summarization|multilingual)\b', hay):
+        return 'cs.CL'
+    if re.search(r'\b(gradients?|training|diffusion|reinforcement|optimization|neural|scaling|transformers?|quantization|representations?|loss|generalization|rlhf|pretrain(?:ing)?|fine-tun(?:ing|ed)?|distillation)\b', hay):
+        return 'cs.LG'
+    return 'cs.AI'
+
+
+def _arxiv_extract_id(link_href, raw_id):
+    for cand in (link_href, raw_id):
+        if not cand:
+            continue
+        s = str(cand).strip()
+        m = re.search(r'arxiv\.org/abs/([^\s?#]+)', s, re.I)
+        if m:
+            return re.sub(r'v\d+$', '', m.group(1), flags=re.I)
+        m = re.search(r'oai:arXiv\.org:([^\s]+)', s, re.I)
+        if m:
+            return re.sub(r'v\d+$', '', m.group(1), flags=re.I)
+        if re.match(r'^\d{4}\.\d{4,5}(?:v\d+)?$', s, re.I):
+            return re.sub(r'v\d+$', '', s, flags=re.I)
+    return ''
+
+
+def _arxiv_format_authors(names):
+    clean = [re.sub(r'\s+', ' ', str(n or '')).strip() for n in names if str(n or '').strip()]
+    if not clean:
+        return ''
+    if len(clean) <= 5:
+        return ', '.join(clean)
+    return ', '.join(clean[:5]) + ' et al.'
+
+
+def _arxiv_parse_atom(xml):
+    seen = set()
+    papers = []
+    for m in re.finditer(r'<entry(?:\s[^>]*)?>(.*?)</entry\s*>', xml, re.S | re.I):
+        b = m.group(1)
+        title = _rss_plain(_rss_text(_rss_inner(b, 'title')))
+        if not title:
+            continue
+        lm = re.search(r'<link\b[^>]*\bhref\s*=\s*["\']([^"\']+)["\']', b, re.I)
+        link_href = html.unescape(lm.group(1)) if lm else ''
+        raw_id = _rss_plain(_rss_text(_rss_inner(b, 'id')))
+        aid = _arxiv_extract_id(link_href, raw_id)
+        if not aid or aid in seen:
+            continue
+        seen.add(aid)
+
+        pub_raw = _rss_plain(_rss_text(_rss_inner(b, 'published') or _rss_inner(b, 'updated') or ''))
+        published = pub_raw[:10] if pub_raw else ''
+
+        cats = []
+        for cm in re.finditer(r'<category\b[^>]*\bterm\s*=\s*["\']([^"\']+)["\']', b, re.I):
+            c = html.unescape(cm.group(1)).strip()
+            if c and c not in cats:
+                cats.append(c)
+        summary = _rss_plain(_rss_text(_rss_inner(b, 'summary') or ''))
+        primary = next((c for c in cats if c in _ARXIV_CATS), None) or (cats[0] if cats else _arxiv_infer_cat(title, summary))
+
+        creator = _rss_plain(_rss_text(_rss_inner(b, 'dc:creator') or ''))
+        if creator:
+            authors = _arxiv_format_authors(re.split(r'\s*,\s*', creator))
+        else:
+            author_names = [
+                _rss_plain(_rss_text(am.group(1)))
+                for am in re.finditer(r'<author\b[^>]*>.*?<name[^>]*>(.*?)</name>.*?</author>', b, re.S | re.I)
+            ]
+            authors = _arxiv_format_authors(author_names)
+
+        announce = _rss_plain(_rss_text(_rss_inner(b, 'arxiv:announce_type') or '')).lower() or 'new'
+        papers.append({
+            'id': aid,
+            'title': title,
+            'published': published,
+            'authors': authors,
+            'category': primary,
+            'categories': cats if cats else [primary],
+            'url': f'https://arxiv.org/abs/{aid}',
+            '_announce': announce,
+        })
+    return papers
+
+
+def _arxiv_balance(papers, limit=50):
+    ordered = [p for p in papers if p.get('_announce') == 'new'] + [p for p in papers if p.get('_announce') != 'new']
+    buckets = {c: [] for c in _ARXIV_CATS}
+    overflow = []
+    for p in ordered:
+        if p['category'] in buckets:
+            buckets[p['category']].append(p)
+        else:
+            overflow.append(p)
+    picked = []
+    used = set()
+    progressed = True
+    while len(picked) < limit and progressed:
+        progressed = False
+        for cat in _ARXIV_CATS:
+            q = buckets[cat]
+            while q and q[0]['id'] in used:
+                q.pop(0)
+            if q and len(picked) < limit:
+                item = q.pop(0)
+                used.add(item['id'])
+                picked.append({k: v for k, v in item.items() if not k.startswith('_')})
+                progressed = True
+    for item in overflow:
+        if len(picked) >= limit:
+            break
+        if item['id'] not in used:
+            used.add(item['id'])
+            picked.append({k: v for k, v in item.items() if not k.startswith('_')})
+    return picked
+
+
+def _arxiv_fetch_hf(limit=50):
+    req = urllib.request.Request(
+        _HF_PAPERS_URL,
+        headers={'User-Agent': 'SingularityCity-dev (+https://singularitycity.net)', 'Accept': 'application/json'},
+    )
+    with urllib.request.urlopen(req, timeout=10) as res:
+        data = json.loads(res.read(2 * 1024 * 1024).decode('utf-8', errors='replace'))
+    if not isinstance(data, list):
+        return []
+    seen = set()
+    out = []
+    for item in data:
+        p = (item or {}).get('paper') or {}
+        aid = _arxiv_extract_id('', p.get('id'))
+        if not aid or aid in seen:
+            continue
+        title = re.sub(r'\s+', ' ', str((item or {}).get('title') or p.get('title') or '')).strip()
+        if not title:
+            continue
+        seen.add(aid)
+        pub_raw = str((item or {}).get('publishedAt') or p.get('publishedAt') or '').strip()
+        summary = re.sub(r'\s+', ' ', str(p.get('summary') or (item or {}).get('summary') or '')).strip()
+        keywords = ' '.join(p.get('ai_keywords') or []) if isinstance(p.get('ai_keywords'), list) else ''
+        cat = _arxiv_infer_cat(title, f'{summary} {keywords}')
+        authors = _arxiv_format_authors([
+            a.get('name') for a in (p.get('authors') or [])
+            if isinstance(a, dict) and not a.get('hidden') and a.get('name')
+        ])
+        out.append({
+            'id': aid,
+            'title': title,
+            'published': pub_raw[:10],
+            'authors': authors,
+            'category': cat,
+            'categories': [cat],
+            'url': f'https://arxiv.org/abs/{aid}',
+        })
+        if len(out) >= limit:
+            break
+    return out
+
+
+def _arxiv_fetch_all():
+    errors = []
+    try:
+        req = urllib.request.Request(
+            _ARXIV_ATOM_URL,
+            headers={
+                'User-Agent': 'SingularityCity-dev (+https://singularitycity.net)',
+                'Accept': 'application/atom+xml, application/xml;q=0.9, */*;q=0.5',
+            },
+        )
+        with urllib.request.urlopen(req, timeout=10) as res:
+            raw = res.read(512 * 1024)
+        parsed = _arxiv_parse_atom(raw.decode('utf-8', errors='replace'))
+        if parsed:
+            return 'arxiv-atom', _arxiv_balance(parsed, 50)
+        errors.append('arxiv-atom: empty feed')
+    except Exception as e:  # noqa: BLE001
+        errors.append(f'arxiv-atom: {e}')
+
+    try:
+        hf = _arxiv_fetch_hf(50)
+        if hf:
+            return 'hf-daily-papers', hf
+        errors.append('hf-daily-papers: empty payload')
+    except Exception as e:  # noqa: BLE001
+        errors.append(f'hf-daily-papers: {e}')
+
+    raise RuntimeError('; '.join(errors))
+
+
+def _arxiv_to_atom_xml(papers, source='arxiv-atom'):
+    updated = datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
+    parts = [
+        '<?xml version="1.0" encoding="UTF-8"?>',
+        '<feed xmlns="http://www.w3.org/2005/Atom">',
+        f'<title>Singularity City arXiv cs.AI / cs.LG / cs.CL ({html.escape(source)})</title>',
+        f'<updated>{updated}</updated>',
+    ]
+    for p in papers:
+        pub = f"{p['published']}T00:00:00Z" if p.get('published') else updated
+        aid = html.escape(p['id'])
+        title = html.escape(p['title'])
+        cats = ''.join(f'<category term="{html.escape(c)}"/>' for c in (p.get('categories') or [p.get('category', 'cs.AI')]))
+        parts.append(
+            f'<entry><id>https://arxiv.org/abs/{aid}</id><title>{title}</title>'
+            f'<published>{pub}</published><link href="https://arxiv.org/abs/{aid}" rel="alternate" type="text/html"/>'
+            f'{cats}</entry>'
+        )
+    parts.append('</feed>')
+    return '\n'.join(parts)
+
+
 class Handler(SimpleHTTPRequestHandler):
     def end_headers(self):
         self.send_header('Cache-Control', 'no-store')
@@ -127,6 +347,9 @@ class Handler(SimpleHTTPRequestHandler):
     def do_GET(self):
         if self.path.startswith('/api/rss?') or self.path == '/api/rss':
             self._rss()
+            return
+        if self.path == '/api/arxiv' or self.path.startswith('/api/arxiv?') or self.path.startswith('/api/arxiv/'):
+            self._arxiv()
             return
         for prefix, origin in DEV_PROXIES:
             if self.path.startswith(prefix):
@@ -168,6 +391,57 @@ class Handler(SimpleHTTPRequestHandler):
                 self._json(200, hit[1])
             else:
                 self._json(502, {'status': 'error', 'message': str(e), 'items': []})
+
+    def _arxiv(self):
+        parsed_url = urlparse(self.path)
+        qs = parse_qs(parsed_url.query)
+        raw_lim = (qs.get('limit') or qs.get('max_results') or ['30'])[0]
+        try:
+            limit = max(1, min(int(raw_lim), 50))
+        except ValueError:
+            limit = 30
+        want_xml = (
+            (qs.get('format') or [''])[0] == 'xml'
+            or parsed_url.path.endswith('/query')
+            or 'search_query' in qs
+        )
+
+        with _arxiv_lock:
+            snap = dict(_arxiv_cache)
+        now = time.time()
+        stale = False
+        if not (snap['ts'] and now - snap['ts'] < _ARXIV_TTL and snap['papers']):
+            try:
+                source, papers = _arxiv_fetch_all()
+                with _arxiv_lock:
+                    _arxiv_cache['ts'] = now
+                    _arxiv_cache['source'] = source
+                    _arxiv_cache['papers'] = papers
+                    snap = dict(_arxiv_cache)
+            except Exception as e:  # noqa: BLE001
+                if snap['papers']:
+                    stale = True
+                else:
+                    self._json(502, {'status': 'error', 'message': str(e), 'papers': []})
+                    return
+
+        slice_papers = snap['papers'][:limit]
+        if want_xml:
+            body = _arxiv_to_atom_xml(slice_papers, snap['source']).encode('utf-8')
+            self.send_response(200)
+            self.send_header('Content-Type', 'application/atom+xml; charset=utf-8')
+            self.send_header('Content-Length', str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
+            return
+        self._json(200, {
+            'status': 'ok',
+            'source': snap['source'],
+            'cachedAt': int(snap['ts'] * 1000),
+            'stale': stale,
+            'count': len(slice_papers),
+            'papers': slice_papers,
+        })
 
     def _proxy(self, url):
         try:

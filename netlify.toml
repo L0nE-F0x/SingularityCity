@@ -30,9 +30,19 @@
   status = 200
   force = true
 
+# arXiv cs.AI / cs.LG / cs.CL paper stream. export.arxiv.org/api/query returns
+# HTTP 403 Forbidden from arXiv's edge; /.netlify/functions/arxiv reads
+# rss.arxiv.org/atom (with Hugging Face Daily Papers weekend/outage fallback),
+# caches at the edge, and serves compact JSON (plus Atom XML for legacy /query).
+[[redirects]]
+  from = "/api/arxiv"
+  to = "/.netlify/functions/arxiv"
+  status = 200
+  force = true
+
 [[redirects]]
   from = "/api/arxiv/*"
-  to = "https://export.arxiv.org/api/:splat"
+  to = "/.netlify/functions/arxiv"
   status = 200
   force = true
 

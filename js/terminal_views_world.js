@@ -280,7 +280,8 @@
     }
 
     let _lazyGlobalGridRequested = false;
-    let _lazyArxivRequested = false;
+    let _lazyArxivInFlight = false;
+    let _lazyArxivLastAttempt = 0;
 
     function ensureGlobalGridLoaded() {
         if (_lazyGlobalGridRequested) return;
@@ -302,24 +303,28 @@
         }
     }
 
-    function ensureArxivLoaded() {
-        if (_lazyArxivRequested) return;
+    function ensureArxivLoaded(force) {
         if (typeof API === 'undefined') return;
-        if (Array.isArray(API.arxivPapers) && API.arxivPapers.length > 0) return;
+        if (!force && Array.isArray(API.arxivPapers) && API.arxivPapers.length > 0) return;
         if (typeof API.fetchArxivPapers !== 'function') return;
-        _lazyArxivRequested = true;
+        if (_lazyArxivInFlight) return;
+        const now = Date.now();
+        if (!force && _lazyArxivLastAttempt && now - _lazyArxivLastAttempt < 30000) return;
+        _lazyArxivInFlight = true;
+        _lazyArxivLastAttempt = now;
         try {
-            Promise.resolve(API.fetchArxivPapers())
-                .then(function () {
+            Promise.resolve(API.fetchArxivPapers({ force: !!force }))
+                .catch(function () {
+                    /* graceful degradation — API.arxivStatus records the failure */
+                })
+                .finally(function () {
+                    _lazyArxivInFlight = false;
                     if (typeof Terminal !== 'undefined' && typeof Terminal.requestRefresh === 'function') {
                         Terminal.requestRefresh();
                     }
-                })
-                .catch(function () {
-                    /* graceful degradation */
                 });
         } catch (_e) {
-            /* graceful degradation */
+            _lazyArxivInFlight = false;
         }
     }
 
@@ -2584,16 +2589,22 @@
         if (!listEl) return;
 
         const papers = asArray(research.arxiv);
+        const meta = research.arxivMeta || {};
+        const status = papers.length > 0 ? 'live' : meta.status || 'idle';
+        const errMsg = meta.error || '';
         const q = state.research.arxivQuery.trim().toLowerCase();
         const catFilter = state.research.arxivCat;
 
         if (stampSlot) {
-            const stSig = papers.length > 0 ? 'live:' + papers.length : 'wait';
+            const stLabel =
+                papers.length > 0
+                    ? (meta.source === 'hf-daily-papers' ? 'ARXIV · HF · ' : 'ARXIV · ') + papers.length
+                    : status === 'error'
+                      ? 'ARXIV · RETRY'
+                      : 'ARXIV · SYNC';
+            const stSig = status + ':' + stLabel;
             if (setSig(stampSlot, 'res-arxiv-st', stSig)) {
-                stampSlot.innerHTML = renderStamp(
-                    papers.length ? 'ARXIV · ' + papers.length : 'ARXIV · SYNC',
-                    papers.length > 0
-                );
+                stampSlot.innerHTML = renderStamp(stLabel, papers.length > 0);
             }
         }
 
@@ -2627,6 +2638,10 @@
         });
 
         const sig =
+            status +
+            '|' +
+            errMsg +
+            '|' +
             catFilter +
             '|' +
             q +
@@ -2641,8 +2656,18 @@
         if (!setSig(listEl, 'res-arxiv', sig)) return;
 
         if (!papers.length) {
+            if (status === 'error') {
+                listEl.innerHTML =
+                    '<div class="tm-empty" style="display:flex;flex-direction:column;align-items:center;gap:8px">' +
+                    '<div>arXiv cs.AI / cs.LG / cs.CL stream temporarily unavailable' +
+                    (errMsg ? ' (' + esc(errMsg) + ')' : '') +
+                    '.</div>' +
+                    '<button type="button" class="tm-btn tm-btn-sm" data-res-arxiv-retry>↻ RETRY STREAM</button>' +
+                    '</div>';
+                return;
+            }
             listEl.innerHTML =
-                '<div class="tm-empty">Awaiting live arXiv cs.AI / cs.LG / cs.CL paper stream...</div>';
+                '<div class="tm-empty">Fetching live arXiv cs.AI / cs.LG / cs.CL paper stream...</div>';
             return;
         }
         if (!filtered.length) {
@@ -3076,10 +3101,10 @@
                     const labName = f.labName || (labObj && labObj.name) || f.company || labId;
                     const col = toHexColor(f.labColor || f.color || (labObj && labObj.color), '#4ade80');
                     const clickAttr = labId
-                        ? ' class="tm-card tm-clickable" data-entity-kind="lab" data-entity-id="' +
+                        ? ' class="tm-card tm-card-row tm-clickable" data-entity-kind="lab" data-entity-id="' +
                           esc(labId) +
                           '"'
-                        : ' class="tm-card"';
+                        : ' class="tm-card tm-card-row"';
                     const tipStr =
                         (f.name || '') +
                         (labName ? ' · ' + labName : '') +
@@ -3087,12 +3112,12 @@
                     return (
                         '<div' +
                         clickAttr +
-                        ' style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 8px;border-left:2px solid ' +
+                        ' style="text-align:left;border-left:2px solid ' +
                         col +
                         '" data-tip="' +
                         esc(tipStr) +
                         '">' +
-                        '<div style="min-width:0">' +
+                        '<div style="min-width:0;text-align:left">' +
                         '<div style="font-weight:600;color:var(--tm-ink-0);font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">' +
                         esc(f.name || 'Founder') +
                         '</div>' +
@@ -3365,6 +3390,13 @@
             gridEl.addEventListener('click', function (e) {
                 if (e.target.closest('a[href]')) {
                     e.stopPropagation();
+                    return;
+                }
+                const retryBtn = e.target.closest('[data-res-arxiv-retry]');
+                if (retryBtn) {
+                    e.stopPropagation();
+                    ensureArxivLoaded(true);
+                    renderResearchArxiv(gridEl, getResearchData());
                     return;
                 }
                 const catBtn = e.target.closest('[data-res-arxiv-cat]');
