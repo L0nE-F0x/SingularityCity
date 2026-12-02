@@ -2,7 +2,7 @@
    SERVICE WORKER (v15 - Modular Asset Patch)
    ════════════════════════════════════════════════════════════════════════════════════════════════════ */
 
-const CACHE_NAME = 'singularity-city-v576';
+const CACHE_NAME = 'singularity-city-v577';
 
 // BUG FIX: Updated CORE_ASSETS to reflect the new modular architecture filenames!
 const CORE_ASSETS = [
@@ -16,9 +16,10 @@ const CORE_ASSETS = [
     '/icon-512.png',
     '/js/compute_worker.js',
     '/css/styles.css',
-    '/css/terminal.css',
     '/css/pixel-ui.css',
     '/css/pixel-icons.css',
+    '/css/terminal.css',
+    '/css/terminal-widgets.css',
     '/css/photo-mode.css',
     '/js/shared_boot.js',
     '/js/personality.js',
@@ -156,6 +157,13 @@ const CORE_ASSETS = [
     '/js/tutorial.js',
     '/js/newspaper.js',
     '/js/kardashev.js',
+    '/js/terminal_core.js',
+    '/js/terminal_data.js',
+    '/js/terminal_charts.js',
+    '/js/terminal_views_frontier.js',
+    '/js/terminal_views_world.js',
+    '/js/terminal_cmd.js',
+    '/js/terminal_detail.js',
     '/js/terminal.js',
     '/js/engine.js',
     '/js/sc_integrated_bridge.js'

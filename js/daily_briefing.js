@@ -806,6 +806,7 @@ window.DailyBriefing = (function () {
 
     function maybeShowPrompt() {
         if (typeof G === 'undefined' || !G.app) return; // wait for boot
+        if (typeof Terminal !== 'undefined' && Terminal.isOpen) return; // never prompt over Terminal
         if (G.prefs && G.prefs.dailyBrief === false) return; // user disabled the auto-prompt
         if (STATE.promptEl) return; // already shown
         if (STATE.dismissedSession) return; // user closed it this session
@@ -869,9 +870,10 @@ window.DailyBriefing = (function () {
         window.addEventListener(
             'keydown',
             (e) => {
-                // Shift+B (or shift+b) — only when not typing in an input
+                // Shift+B (or shift+b) — only when not typing in an input or inside Terminal
                 if (!e.shiftKey) return;
                 if (e.key !== 'B' && e.key !== 'b') return;
+                if (typeof Terminal !== 'undefined' && Terminal.isOpen) return;
                 const tag = (document.activeElement && document.activeElement.tagName) || '';
                 if (
                     tag === 'INPUT' ||

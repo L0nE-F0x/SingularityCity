@@ -185,6 +185,7 @@ const AutoTour = {
             (e) => {
                 if (
                     (e.key === 't' || e.key === 'T') &&
+                    !(typeof Terminal !== 'undefined' && Terminal.isOpen) &&
                     !(
                         e.target &&
                         (e.target.tagName === 'INPUT' ||
@@ -232,6 +233,7 @@ const AutoTour = {
         if (G.tracking) return false;
         if (typeof OrbitMode !== 'undefined' && (OrbitMode.active || OrbitMode._transitioning)) return false;
         if (typeof XRayMode !== 'undefined' && XRayMode.active) return false;
+        if (typeof Terminal !== 'undefined' && Terminal.isOpen) return false;
         if (document.querySelector('.ov.open, .modal.open, #settingsPanel.open')) return false;
         if (typeof G !== 'undefined' && G.tick < 120) return false;
         return true;
