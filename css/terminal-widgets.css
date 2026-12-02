@@ -1,0 +1,1563 @@
+/* ════════════════════════════════════════════════════════════════════════════════════════════════════
+   THE SINGULARITY DECK — WIDGETS, CHARTS, TABLES & MICRO-INTERACTIONS (css/terminal-widgets.css)
+   100% scoped under `#terminal-shell` / `.tm-*`. Sharp 0px pixel frames, high-contrast tabular
+   typography, tactile stepped buttons, segmented LED meters, zero flat-line chart slop.
+   ════════════════════════════════════════════════════════════════════════════════════════════════════ */
+
+/* ════════════════════════════════════════════════════════════════════════════════════════════════════
+   PANELS & CHROME PRIMITIVES
+   ════════════════════════════════════════════════════════════════════════════════════════════════════ */
+#terminal-shell .tm-panel {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+    overflow: hidden;
+    background: var(--tm-bg);
+    border: 1px solid var(--tm-bd);
+    border-top: 2px solid var(--tm-accent, var(--tm-bd-hi));
+    box-shadow: 0 2px 0 0 rgba(0, 0, 0, 0.48);
+    transition: border-color 0.12s ease;
+}
+
+#terminal-shell .tm-panel:hover {
+    border-color: var(--tm-bd-hi);
+    border-top-color: var(--tm-accent, var(--tm-cyan));
+}
+
+/* Hero panels get crisp L-bracket pixel reticle ticks in the top corners */
+#terminal-shell .tm-panel-hero {
+    background: linear-gradient(180deg, rgba(27, 22, 51, 0.34) 0%, rgba(11, 9, 24, 0) 56px), var(--tm-bg);
+    box-shadow:
+        0 0 0 1px rgba(0, 0, 0, 0.8),
+        3px 3px 0 0 rgba(0, 0, 0, 0.55);
+}
+
+#terminal-shell .tm-panel-hero::before,
+#terminal-shell .tm-panel-hero::after {
+    content: '';
+    position: absolute;
+    top: 4px;
+    width: 7px;
+    height: 7px;
+    pointer-events: none;
+    z-index: 4;
+    border-top: 2px solid var(--tm-accent, var(--tm-cyan));
+    opacity: 0.78;
+}
+#terminal-shell .tm-panel-hero::before {
+    left: 4px;
+    border-left: 2px solid var(--tm-accent, var(--tm-cyan));
+}
+#terminal-shell .tm-panel-hero::after {
+    right: 4px;
+    border-right: 2px solid var(--tm-accent, var(--tm-cyan));
+}
+
+#terminal-shell .tm-panel-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    min-height: 32px;
+    padding: 5px 8px;
+    background: var(--tm-card);
+    border-bottom: 1px solid var(--tm-bd);
+    flex-shrink: 0;
+}
+
+#terminal-shell .tm-panel-title {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--tm-font-display);
+    font-size: 9.5px;
+    font-weight: 400;
+    letter-spacing: 0.06em;
+    color: var(--tm-ink-0);
+    text-transform: uppercase;
+    white-space: nowrap;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+#terminal-shell .tm-panel-title::before {
+    content: '';
+    display: inline-block;
+    width: 4px;
+    height: 10px;
+    background: var(--tm-accent, var(--tm-cyan));
+    flex-shrink: 0;
+}
+
+#terminal-shell .tm-panel-tools {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    flex-shrink: 0;
+    min-width: 0;
+    max-width: 78%;
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+#terminal-shell .tm-panel-tools::-webkit-scrollbar {
+    display: none;
+}
+
+#terminal-shell .tm-panel-body {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    position: relative;
+}
+
+#terminal-shell .tm-panel-body.no-scroll {
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ─── PROVENANCE STAMPS (Replaces fake blinking LIVE spam) ─── */
+#terminal-shell .tm-stamp {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 2px 6px;
+    font-family: var(--tm-font-mono);
+    font-size: 8.5px;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--tm-ink-2);
+    background: rgba(11, 9, 24, 0.85);
+    border: 1px solid var(--tm-bd);
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+#terminal-shell .tm-stamp.is-live {
+    color: var(--tm-emerald);
+    border-color: rgba(74, 222, 128, 0.45);
+    background: rgba(74, 222, 128, 0.08);
+}
+
+#terminal-shell .tm-stamp.is-live::before {
+    content: '';
+    display: inline-block;
+    width: 5px;
+    height: 5px;
+    background: var(--tm-emerald);
+    box-shadow: 0 0 6px var(--tm-emerald);
+    animation: tmLedPulse 1.6s steps(3) infinite;
+}
+
+@keyframes tmLedPulse {
+    0%,
+    100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.3;
+    }
+}
+
+/* ════════════════════════════════════════════════════════════════════════════════════════════════════
+   BUTTONS, FILTER CHIPS, SUBTABS, KEYCAPS & INPUTS
+   ════════════════════════════════════════════════════════════════════════════════════════════════════ */
+#terminal-shell .tm-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    height: 26px;
+    padding: 0 9px;
+    background: var(--tm-card);
+    border: 2px solid var(--tm-bd);
+    box-shadow: 2px 2px 0 0 rgba(0, 0, 0, 0.6);
+    color: var(--tm-ink-1);
+    font-family: var(--tm-font-mono);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    cursor: pointer;
+    text-decoration: none;
+    user-select: none;
+    transition:
+        transform 0.08s steps(2),
+        border-color 0.1s ease,
+        background 0.1s ease,
+        color 0.1s ease,
+        box-shadow 0.08s ease;
+}
+
+#terminal-shell .tm-btn:hover {
+    background: var(--tm-surface);
+    border-color: var(--tm-cyan);
+    color: var(--tm-ink-0);
+    transform: translate(-1px, -1px);
+    box-shadow:
+        3px 3px 0 0 rgba(0, 0, 0, 0.65),
+        0 0 8px rgba(79, 240, 255, 0.22);
+}
+
+#terminal-shell .tm-btn:active {
+    transform: translate(1px, 1px);
+    box-shadow: 1px 1px 0 0 rgba(0, 0, 0, 0.65);
+}
+
+#terminal-shell .tm-btn:focus-visible,
+#terminal-shell .tm-tab:focus-visible,
+#terminal-shell .tm-chip:focus-visible,
+#terminal-shell .tm-subtab:focus-visible {
+    outline: 2px solid var(--tm-magenta);
+    outline-offset: 1px;
+}
+
+#terminal-shell .tm-btn.active,
+#terminal-shell .tm-btn.on {
+    border-color: var(--tm-cyan);
+    color: var(--tm-cyan);
+    background: rgba(79, 240, 255, 0.12);
+    box-shadow:
+        2px 2px 0 0 rgba(0, 0, 0, 0.6),
+        inset 0 -2px 0 0 var(--tm-cyan);
+}
+
+#terminal-shell .tm-btn-primary {
+    border-color: var(--tm-cyan);
+    color: var(--tm-void);
+    background: var(--tm-cyan);
+}
+#terminal-shell .tm-btn-primary:hover {
+    background: #84f5ff;
+    color: var(--tm-void);
+    border-color: #c8fbff;
+}
+
+#terminal-shell .tm-btn-gold {
+    border-color: rgba(255, 216, 74, 0.65);
+    color: var(--tm-gold);
+    background: rgba(255, 216, 74, 0.1);
+}
+#terminal-shell .tm-btn-gold:hover {
+    border-color: var(--tm-gold);
+    background: rgba(255, 216, 74, 0.2);
+    color: var(--tm-ink-0);
+    box-shadow:
+        3px 3px 0 0 rgba(0, 0, 0, 0.65),
+        0 0 10px rgba(255, 216, 74, 0.28);
+}
+
+#terminal-shell .tm-btn-emerald {
+    border-color: var(--tm-emerald);
+    color: var(--tm-emerald);
+    background: linear-gradient(180deg, rgba(74, 222, 128, 0.16), rgba(16, 60, 34, 0.42));
+}
+#terminal-shell .tm-btn-emerald:hover {
+    background: var(--tm-emerald);
+    color: var(--tm-void);
+    border-color: #9ff7be;
+    box-shadow:
+        3px 3px 0 0 rgba(0, 0, 0, 0.65),
+        0 0 12px rgba(74, 222, 128, 0.38);
+}
+
+#terminal-shell .tm-btn-sm {
+    height: 21px;
+    padding: 0 6px;
+    font-size: 9px;
+    border-width: 1px;
+    box-shadow: 1px 1px 0 0 rgba(0, 0, 0, 0.65);
+}
+
+#terminal-shell .tm-btn-icon {
+    width: 28px;
+    padding: 0;
+}
+
+#terminal-shell .tm-keycap {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1px 5px;
+    background: #141128;
+    border: 1px solid var(--tm-bd-hi);
+    border-bottom-width: 2px;
+    color: var(--tm-ink-1);
+    font-family: var(--tm-font-mono);
+    font-size: 9px;
+    font-weight: 700;
+    line-height: 1.15;
+    white-space: nowrap;
+}
+
+/* Filter chips */
+#terminal-shell .tm-chips {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    flex-wrap: nowrap;
+}
+
+/* Legend/body chip strips (e.g. Pareto frontier chips) wrap cleanly */
+#terminal-shell .tm-panel-body .tm-chips,
+#terminal-shell [data-role='roi-legend'] .tm-chips,
+#terminal-shell .tm-chips.tm-wrap {
+    flex-wrap: wrap;
+}
+
+#terminal-shell .tm-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    height: 19px;
+    padding: 0 5px;
+    background: var(--tm-void);
+    border: 1px solid var(--tm-bd);
+    color: var(--tm-ink-2);
+    font-family: var(--tm-font-mono);
+    font-size: 8.5px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    cursor: pointer;
+    transition:
+        background 0.08s ease,
+        border-color 0.08s ease,
+        color 0.08s ease;
+}
+
+#terminal-shell .tm-chip:hover {
+    border-color: var(--tm-bd-hi);
+    color: var(--tm-ink-0);
+    background: var(--tm-surface);
+}
+
+#terminal-shell .tm-chip.active {
+    background: rgba(79, 240, 255, 0.13);
+    border-color: var(--tm-cyan);
+    color: var(--tm-cyan);
+    box-shadow: inset 0 -2px 0 0 var(--tm-cyan);
+}
+
+/* Panel subtabs bar */
+#terminal-shell .tm-subtabs {
+    display: flex;
+    align-items: stretch;
+    gap: 2px;
+    padding: 4px 8px 0;
+    background: #0e0b1f;
+    border-bottom: 1px solid var(--tm-bd);
+    flex-shrink: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+#terminal-shell .tm-subtabs::-webkit-scrollbar {
+    display: none;
+}
+
+#terminal-shell .tm-subtab {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 10px;
+    background: transparent;
+    border: 1px solid transparent;
+    border-bottom: 2px solid transparent;
+    color: var(--tm-ink-2);
+    font-family: var(--tm-font-mono);
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    cursor: pointer;
+    transition:
+        color 0.08s ease,
+        background 0.08s ease,
+        border-color 0.08s ease;
+}
+
+#terminal-shell .tm-subtab:hover {
+    color: var(--tm-ink-0);
+    background: rgba(255, 255, 255, 0.03);
+}
+
+#terminal-shell .tm-subtab.active {
+    color: var(--tm-cyan);
+    background: var(--tm-bg);
+    border-color: var(--tm-bd);
+    border-bottom-color: var(--tm-accent, var(--tm-cyan));
+}
+
+/* Search / filter inputs */
+#terminal-shell .tm-input {
+    width: 100%;
+    height: 26px;
+    padding: 0 9px;
+    background: var(--tm-void);
+    border: 1px solid var(--tm-bd);
+    color: var(--tm-ink-0);
+    font-family: var(--tm-font-mono);
+    font-size: 11px;
+    outline: none;
+    transition:
+        border-color 0.1s ease,
+        box-shadow 0.1s ease;
+}
+
+#terminal-shell .tm-input::placeholder {
+    color: var(--tm-ink-3);
+}
+
+#terminal-shell .tm-input:focus {
+    border-color: var(--tm-cyan);
+    box-shadow: 0 0 0 1px rgba(79, 240, 255, 0.35);
+}
+
+#terminal-shell .tm-toolbar-row,
+#terminal-shell .tm-fr-toolbar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 10px;
+    background: #0e0b1f;
+    border-bottom: 1px solid var(--tm-bd);
+    flex-shrink: 0;
+    flex-wrap: wrap;
+}
+
+#terminal-shell .tm-dim {
+    color: var(--tm-ink-3);
+}
+
+#terminal-shell .tm-kicker {
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    color: var(--tm-ink-3);
+    text-transform: uppercase;
+}
+
+/* ════════════════════════════════════════════════════════════════════════════════════════════════════
+   PRECISION DATA TABLES (.tm-table)
+   CRITICAL: Never place display:inline-block on <td>. Region pills live inside <td><span>.
+   ════════════════════════════════════════════════════════════════════════════════════════════════════ */
+#terminal-shell .tm-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 11px;
+    font-variant-numeric: tabular-nums;
+    color: var(--tm-ink-1);
+}
+
+#terminal-shell .tm-table thead th {
+    position: sticky;
+    top: 0;
+    z-index: 3;
+    padding: 6px 8px;
+    background: var(--tm-card);
+    border-bottom: 2px solid var(--tm-bd);
+    color: var(--tm-ink-2);
+    font-size: 8.5px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-align: left;
+    white-space: nowrap;
+    user-select: none;
+}
+
+#terminal-shell .tm-table thead th.tm-num {
+    text-align: right;
+}
+
+#terminal-shell .tm-table thead th[data-sort],
+#terminal-shell .tm-table thead th.tm-th-sort,
+#terminal-shell .tm-table thead th.tm-sortable {
+    cursor: pointer;
+    transition:
+        color 0.1s ease,
+        background 0.1s ease;
+}
+
+#terminal-shell .tm-table thead th[data-sort]:hover,
+#terminal-shell .tm-table thead th.tm-th-sort:hover,
+#terminal-shell .tm-table thead th.tm-sortable:hover {
+    color: var(--tm-cyan);
+    background: var(--tm-surface);
+}
+
+#terminal-shell .tm-table thead th.is-sorted {
+    color: var(--tm-gold);
+    box-shadow: inset 0 -2px 0 0 var(--tm-gold);
+}
+
+#terminal-shell .tm-table tbody td {
+    padding: 6px 8px;
+    border-bottom: 1px solid var(--tm-bd-soft);
+    vertical-align: middle;
+    white-space: nowrap;
+    color: var(--tm-ink-1);
+}
+
+/* Compact padding in [2] FRONTIER benchmark matrix so all columns + [+CMP] fit at 1440x900 */
+#terminal-shell .tm-ws-frontier .tm-table,
+#terminal-shell .tm-bench-table {
+    font-size: 10.5px;
+}
+#terminal-shell .tm-ws-frontier .tm-table thead th,
+#terminal-shell .tm-ws-frontier .tm-table tbody td,
+#terminal-shell .tm-bench-table thead th,
+#terminal-shell .tm-bench-table tbody td {
+    padding: 4px 5px;
+}
+
+#terminal-shell .tm-table tbody tr:nth-child(even) td {
+    background: rgba(255, 255, 255, 0.015);
+}
+
+#terminal-shell .tm-table tbody tr:hover td {
+    background: rgba(79, 240, 255, 0.075);
+}
+
+#terminal-shell .tm-table tbody tr.tm-clickable:hover td:first-child,
+#terminal-shell .tm-table tbody tr[data-entity-kind]:hover td:first-child {
+    box-shadow: inset 3px 0 0 0 var(--tm-cyan);
+}
+
+#terminal-shell .tm-num {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+#terminal-shell .tm-cell-trunc,
+#terminal-shell .tm-cell-flagship {
+    max-width: 145px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+#terminal-shell .tm-cell-trunc {
+    display: inline-block;
+    vertical-align: middle;
+}
+
+#terminal-shell .tm-flagship-link {
+    color: var(--tm-ink-1);
+    text-decoration: none;
+    cursor: pointer;
+}
+#terminal-shell .tm-flagship-link:hover {
+    color: var(--tm-cyan);
+    text-decoration: underline;
+}
+
+/* Lab cell tokens */
+#terminal-shell .tm-lab-cell,
+#terminal-shell .tm-cell-lab {
+    font-weight: 700;
+    color: var(--tm-ink-0);
+}
+
+#terminal-shell .tm-lab-cell {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    max-width: 170px;
+}
+
+#terminal-shell .tm-lab-cell-name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+#terminal-shell .tm-swatch {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    flex-shrink: 0;
+    border: 1px solid rgba(0, 0, 0, 0.7);
+    box-shadow: 0 0 5px currentColor;
+}
+
+#terminal-shell .tm-crown {
+    color: var(--tm-gold);
+    font-size: 11px;
+    text-shadow: 0 0 7px rgba(255, 216, 74, 0.7);
+    flex-shrink: 0;
+}
+
+#terminal-shell .tm-ticker-tag {
+    display: inline-block;
+    padding: 1px 4px;
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    color: var(--tm-cyan);
+    background: rgba(79, 240, 255, 0.1);
+    border: 1px solid rgba(79, 240, 255, 0.32);
+    text-transform: uppercase;
+    vertical-align: middle;
+}
+
+/* Proper inner region badge (used inside <td><span class="tm-region-pill">US</span></td>) */
+#terminal-shell .tm-region-pill {
+    display: inline-block;
+    padding: 1px 5px;
+    font-size: 8.5px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    line-height: 1.3;
+    border: 1px solid var(--tm-bd-hi);
+    background: rgba(255, 255, 255, 0.03);
+    color: var(--tm-ink-2);
+    text-transform: uppercase;
+}
+#terminal-shell .tm-region-pill.tm-reg-us {
+    color: var(--tm-blue);
+    border-color: rgba(91, 140, 255, 0.5);
+    background: rgba(91, 140, 255, 0.1);
+}
+#terminal-shell .tm-region-pill.tm-reg-cn {
+    color: var(--tm-coral);
+    border-color: rgba(255, 74, 94, 0.5);
+    background: rgba(255, 74, 94, 0.1);
+}
+#terminal-shell .tm-region-pill.tm-reg-eu {
+    color: var(--tm-violet);
+    border-color: rgba(167, 139, 250, 0.5);
+    background: rgba(167, 139, 250, 0.1);
+}
+#terminal-shell .tm-region-pill.tm-reg-uk {
+    color: var(--tm-cyan);
+    border-color: rgba(79, 240, 255, 0.5);
+    background: rgba(79, 240, 255, 0.1);
+}
+#terminal-shell .tm-region-pill.tm-reg-in {
+    color: var(--tm-gold);
+    border-color: rgba(255, 216, 74, 0.5);
+    background: rgba(255, 216, 74, 0.1);
+}
+#terminal-shell .tm-region-pill.tm-reg-ae {
+    color: var(--tm-emerald);
+    border-color: rgba(74, 222, 128, 0.5);
+    background: rgba(74, 222, 128, 0.1);
+}
+
+/* Inline heatbar inside score/IDX table cells */
+#terminal-shell .tm-mini-bar {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+#terminal-shell .tm-mini-bar-track {
+    width: 34px;
+    height: 6px;
+    background: var(--tm-surface);
+    border: 1px solid var(--tm-bd);
+    overflow: hidden;
+}
+#terminal-shell .tm-mini-bar-fill {
+    height: 100%;
+    background: var(--tm-cyan);
+}
+
+/* ════════════════════════════════════════════════════════════════════════════════════════════════════
+   HERO DUAL CORE (AI INDEX + KARDASHEV) & GLOBAL PULSE 2x2 QUAD
+   ════════════════════════════════════════════════════════════════════════════════════════════════════ */
+#terminal-shell .tm-dual {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    height: 100%;
+    min-height: 0;
+}
+
+#terminal-shell .tm-dual > div,
+#terminal-shell .tm-dual-col {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+    padding: 10px 12px;
+    overflow: hidden;
+}
+
+#terminal-shell .tm-dual > div:first-child {
+    border-right: 1px solid var(--tm-bd);
+}
+
+#terminal-shell .tm-hero-kpi {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-bottom: 8px;
+}
+
+#terminal-shell .tm-hero-kicker {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    font-size: 8.5px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    color: var(--tm-ink-2);
+    text-transform: uppercase;
+}
+
+#terminal-shell .tm-hero-num,
+#terminal-shell .tm-hero-val {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    font-family: var(--tm-font-display);
+    font-size: 26px;
+    font-weight: 400;
+    line-height: 1;
+    color: var(--tm-ink-0);
+    text-shadow: 2px 2px 0 #000;
+    font-variant-numeric: tabular-nums;
+}
+
+#terminal-shell .tm-hero-unit {
+    font-family: var(--tm-font-mono);
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--tm-ink-2);
+    text-shadow: none;
+}
+
+#terminal-shell .tm-core-bars {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    flex: 1;
+    justify-content: center;
+    min-height: 0;
+}
+
+#terminal-shell .tm-milestone-bar,
+#terminal-shell .tm-k-milestone {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 5px 8px;
+    background: rgba(255, 216, 74, 0.06);
+    border: 1px solid rgba(255, 216, 74, 0.28);
+    border-left: 3px solid var(--tm-gold);
+    font-size: 9.5px;
+    color: var(--tm-gold);
+    margin-bottom: 6px;
+}
+
+#terminal-shell .tm-traj-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 4px 10px 0;
+    font-size: 9.5px;
+    color: var(--tm-ink-2);
+    font-variant-numeric: tabular-nums;
+}
+
+/* Global Pulse 2×2 Quad */
+#terminal-shell .tm-quad {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 6px;
+    padding: 8px;
+    height: 100%;
+    min-height: 0;
+}
+
+#terminal-shell .tm-quad-tile {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 4px;
+    padding: 8px 9px;
+    min-width: 0;
+    min-height: 0;
+    background: var(--tm-card);
+    border: 1px solid var(--tm-bd);
+    border-left: 3px solid var(--tile-accent, var(--tm-cyan));
+    overflow: hidden;
+    transition:
+        background 0.1s ease,
+        border-color 0.1s ease,
+        transform 0.08s steps(2);
+}
+
+#terminal-shell .tm-quad-tile.tm-clickable:hover,
+#terminal-shell .tm-quad-tile[data-entity-kind]:hover,
+#terminal-shell .tm-quad-tile[data-view]:hover {
+    background: var(--tm-surface);
+    border-color: var(--tm-bd-hi);
+    border-left-color: var(--tile-accent, var(--tm-cyan));
+    transform: translate(-1px, -1px);
+    box-shadow: 2px 2px 0 0 rgba(0, 0, 0, 0.55);
+}
+
+#terminal-shell .tm-quad-kicker {
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 0.11em;
+    color: var(--tm-ink-3);
+    text-transform: uppercase;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+#terminal-shell .tm-quad-val {
+    font-family: var(--tm-font-display);
+    font-size: 14px;
+    font-weight: 400;
+    color: var(--tm-ink-0);
+    line-height: 1.15;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    text-shadow: 1px 1px 0 #000;
+}
+
+#terminal-shell .tm-quad-sub {
+    font-size: 9.5px;
+    color: var(--tm-ink-2);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* ════════════════════════════════════════════════════════════════════════════════════════════════════
+   SEGMENTED LED METERS, PROPORTIONAL BARS & STACKED RATIO STRIPS
+   ════════════════════════════════════════════════════════════════════════════════════════════════════ */
+#terminal-shell .tm-led-bar {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    width: 100%;
+    height: 8px;
+}
+
+#terminal-shell .tm-led-seg {
+    flex: 1;
+    height: 100%;
+    background: #17132c;
+    border: 1px solid #262044;
+    transition: background 0.15s ease;
+}
+
+#terminal-shell .tm-led-seg.on {
+    background: var(--tm-led-col, var(--led-col, var(--tm-cyan)));
+    border-color: rgba(255, 255, 255, 0.25);
+    box-shadow: 0 0 4px var(--tm-led-col, var(--led-col, rgba(79, 240, 255, 0.45)));
+}
+
+#terminal-shell .tm-comp-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    flex: 1;
+    justify-content: center;
+}
+
+#terminal-shell .tm-comp-row {
+    display: grid;
+    grid-template-columns: 76px minmax(0, 1fr) 32px;
+    align-items: center;
+    gap: 6px;
+    font-size: 9.5px;
+}
+
+#terminal-shell .tm-comp-lbl {
+    color: var(--tm-ink-2);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+#terminal-shell .tm-comp-val {
+    text-align: right;
+    color: var(--tm-ink-0);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Horizontal proportional bar ladder (.tm-hbar-row) */
+#terminal-shell .tm-hbar-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 10px 12px;
+}
+
+#terminal-shell .tm-hbar-row {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    padding: 5px 7px;
+    background: rgba(18, 16, 34, 0.65);
+    border: 1px solid var(--tm-bd-soft);
+    transition:
+        background 0.08s ease,
+        border-color 0.08s ease;
+}
+
+#terminal-shell .tm-hbar-row.tm-clickable:hover,
+#terminal-shell .tm-hbar-row[data-entity-kind]:hover {
+    background: var(--tm-surface);
+    border-color: var(--tm-bd-hi);
+}
+
+#terminal-shell .tm-hbar-meta,
+#terminal-shell .tm-hbar-top {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 10.5px;
+}
+
+#terminal-shell .tm-hbar-lbl,
+#terminal-shell .tm-hbar-label {
+    font-weight: 700;
+    color: var(--tm-ink-0);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+#terminal-shell .tm-hbar-sub {
+    color: var(--tm-ink-3);
+    font-size: 9.5px;
+    font-weight: 400;
+    margin-left: 5px;
+}
+
+#terminal-shell .tm-hbar-val {
+    font-weight: 700;
+    color: var(--tm-ink-0);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+#terminal-shell .tm-hbar-track {
+    width: 100%;
+    height: 7px;
+    background: var(--tm-void);
+    border: 1px solid var(--tm-bd);
+    overflow: hidden;
+}
+
+#terminal-shell .tm-hbar-fill {
+    height: 100%;
+    background: var(--bar-col, var(--tm-cyan));
+    transition: width 0.25s ease-out;
+}
+
+/* Stacked power/ratio bar */
+#terminal-shell .tm-stack-bar {
+    display: flex;
+    width: 100%;
+    height: 8px;
+    background: var(--tm-void);
+    border: 1px solid var(--tm-bd);
+    overflow: hidden;
+    gap: 1px;
+}
+
+#terminal-shell .tm-stack-seg {
+    height: 100%;
+    min-width: 2px;
+}
+
+/* ════════════════════════════════════════════════════════════════════════════════════════════════════
+   BESPOKE CHARTS (TRAJECTORY, POLAR RADAR, POWER RING, ROI SCATTER)
+   ════════════════════════════════════════════════════════════════════════════════════════════════════ */
+#terminal-shell .tm-chart-box {
+    position: relative;
+    flex: 1;
+    width: 100%;
+    height: 100%;
+    min-height: 130px;
+    padding: 8px 10px 6px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+#terminal-shell .tm-chart-box svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+}
+
+#terminal-shell .tm-chart-axis,
+#terminal-shell .tm-chart-tick {
+    fill: var(--tm-ink-3);
+    font-family: var(--tm-font-mono);
+    font-size: 8.5px;
+    font-variant-numeric: tabular-nums;
+}
+
+#terminal-shell .tm-chart-grid {
+    stroke: rgba(155, 146, 189, 0.12);
+    stroke-width: 1;
+    shape-rendering: crispEdges;
+}
+
+#terminal-shell .tm-chart-ath {
+    stroke: rgba(255, 216, 74, 0.45);
+    stroke-width: 1;
+    stroke-dasharray: 3 3;
+}
+
+#terminal-shell .tm-chart-crosshair {
+    stroke: rgba(79, 240, 255, 0.55);
+    stroke-width: 1;
+    stroke-dasharray: 2 2;
+    pointer-events: none;
+}
+
+#terminal-shell .tm-chart-readout {
+    position: absolute;
+    top: 8px;
+    right: 12px;
+    padding: 3px 7px;
+    background: rgba(11, 9, 24, 0.94);
+    border: 1px solid var(--tm-bd-hi);
+    font-size: 9.5px;
+    color: var(--tm-ink-0);
+    font-variant-numeric: tabular-nums;
+    pointer-events: none;
+    z-index: 4;
+}
+
+/* Polar Radar */
+#terminal-shell .tm-radar-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 1;
+    min-height: 0;
+}
+
+#terminal-shell .tm-radar-svg {
+    display: block;
+    max-width: 100%;
+    max-height: 100%;
+    margin: 0 auto;
+}
+
+#terminal-shell .tm-radar-lbl {
+    fill: var(--tm-ink-2);
+    font-family: var(--tm-font-mono);
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+/* Power Ring Donut */
+#terminal-shell .tm-ring-layout {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 10px 12px;
+    height: 100%;
+    min-height: 0;
+}
+
+#terminal-shell .tm-ring-svg {
+    display: block;
+    flex-shrink: 0;
+}
+
+#terminal-shell .tm-ring-top {
+    fill: var(--tm-ink-0);
+    font-family: var(--tm-font-display);
+    font-size: 14px;
+    font-variant-numeric: tabular-nums;
+}
+
+#terminal-shell .tm-ring-sub {
+    fill: var(--tm-ink-2);
+    font-family: var(--tm-font-mono);
+    font-size: 7.5px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+/* ROI Scatter */
+#terminal-shell .tm-roi-dot {
+    cursor: pointer;
+    transition: opacity 0.12s ease;
+}
+#terminal-shell .tm-roi-dot:hover {
+    stroke: #fff;
+    stroke-width: 2;
+}
+#terminal-shell .tm-roi-pareto {
+    fill: none;
+    stroke: var(--tm-magenta);
+    stroke-width: 1.6;
+    stroke-dasharray: 4 3;
+    filter: drop-shadow(0 0 5px rgba(255, 79, 216, 0.55));
+}
+
+/* ════════════════════════════════════════════════════════════════════════════════════════════════════
+   UNIFIED SIGNAL WIRE FEED (.tm-feed), CARD LISTS (.tm-card), KV GRIDS & COMPARATOR
+   ════════════════════════════════════════════════════════════════════════════════════════════════════ */
+#terminal-shell .tm-feed {
+    display: flex;
+    flex-direction: column;
+}
+
+#terminal-shell .tm-feed-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 7px 10px 7px 9px;
+    border-left: 3px solid var(--rail, var(--tm-cyan));
+    border-bottom: 1px solid var(--tm-bd-soft);
+    text-decoration: none;
+    color: var(--tm-ink-1);
+    transition: background 0.08s ease;
+}
+
+#terminal-shell .tm-feed-row:hover {
+    background: rgba(79, 240, 255, 0.06);
+}
+
+#terminal-shell .tm-feed-row:hover .tm-feed-title {
+    color: var(--tm-ink-0);
+}
+
+#terminal-shell .tm-feed-main {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+#terminal-shell .tm-feed-top {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 8.5px;
+    color: var(--tm-ink-3);
+}
+
+#terminal-shell .tm-feed-title {
+    font-size: 11px;
+    line-height: 1.38;
+    color: var(--tm-ink-1);
+    text-decoration: none;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+#terminal-shell a.tm-feed-title:hover,
+#terminal-shell a.tm-feed-link:hover {
+    color: var(--tm-cyan);
+    text-decoration: underline;
+}
+
+#terminal-shell .tm-feed-link {
+    color: var(--tm-ink-1);
+    text-decoration: none;
+}
+
+#terminal-shell .tm-feed-ext {
+    color: var(--tm-ink-3);
+    font-size: 10px;
+    text-decoration: none;
+    flex-shrink: 0;
+    padding: 0 3px;
+}
+#terminal-shell .tm-feed-ext:hover {
+    color: var(--tm-cyan);
+}
+
+#terminal-shell .tm-feed-meta {
+    margin-left: auto;
+    font-size: 9px;
+    font-weight: 700;
+    color: var(--tm-ink-2);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+/* Card lists (Embassies, Space Orgs, Robotics/Longevity/Agents, Alignment, VC Firms, Court) */
+#terminal-shell .tm-card-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 7px;
+    padding: 9px 10px;
+}
+
+#terminal-shell .tm-card-list.tm-card-stack {
+    grid-template-columns: minmax(0, 1fr);
+}
+
+#terminal-shell .tm-card {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 5px;
+    padding: 9px 10px;
+    background: var(--tm-card);
+    border: 1px solid var(--tm-bd);
+    border-left: 3px solid var(--card-accent, var(--tm-bd-hi));
+    min-width: 0;
+    overflow: hidden;
+    text-align: left;
+    font-family: inherit;
+    color: inherit;
+    transition:
+        background 0.08s ease,
+        border-color 0.08s ease,
+        transform 0.08s steps(2);
+}
+
+#terminal-shell .tm-card.tm-card-row {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 6px 9px;
+    overflow: hidden;
+}
+
+#terminal-shell .tm-card.tm-card-row > *:first-child {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+#terminal-shell .tm-card.tm-clickable:hover,
+#terminal-shell .tm-card[data-entity-kind]:hover {
+    background: var(--tm-surface);
+    border-color: var(--tm-bd-hi);
+    border-left-color: var(--card-accent, var(--tm-cyan));
+    transform: translate(-1px, -1px);
+    box-shadow: 2px 2px 0 0 rgba(0, 0, 0, 0.55);
+}
+
+#terminal-shell .tm-card-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+#terminal-shell .tm-card-title {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--tm-ink-0);
+    line-height: 1.25;
+}
+
+#terminal-shell .tm-card-sub {
+    font-size: 9.5px;
+    color: var(--tm-ink-2);
+    line-height: 1.4;
+}
+
+#terminal-shell .tm-card-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-top: auto;
+    padding-top: 4px;
+    border-top: 1px solid var(--tm-bd-soft);
+    font-size: 9px;
+    color: var(--tm-ink-3);
+}
+
+/* KV Telemetry Grid (Inspector Drawer & Infra summaries) */
+#terminal-shell .tm-kv-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(125px, 1fr));
+    gap: 6px;
+}
+
+#terminal-shell .tm-kv {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    padding: 7px 9px;
+    background: var(--tm-card);
+    border: 1px solid var(--tm-bd);
+    min-width: 0;
+}
+
+#terminal-shell .tm-kv-k,
+#terminal-shell .tm-kv > span {
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 0.11em;
+    color: var(--tm-ink-3);
+    text-transform: uppercase;
+}
+
+#terminal-shell .tm-kv-v,
+#terminal-shell .tm-kv > b {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--tm-ink-0);
+    font-variant-numeric: tabular-nums;
+    line-height: 1.35;
+}
+
+#terminal-shell .tm-kv .tm-badge {
+    align-self: flex-start;
+}
+
+/* Inspector sections inside Drawer */
+#terminal-shell .tm-sec {
+    background: rgba(18, 16, 34, 0.55);
+    border: 1px solid var(--tm-bd);
+    overflow: hidden;
+}
+
+#terminal-shell .tm-sec-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 6px 10px;
+    background: var(--tm-card);
+    border-bottom: 1px solid var(--tm-bd);
+    font-family: var(--tm-font-display);
+    font-size: 9.5px;
+    letter-spacing: 0.09em;
+    color: var(--tm-ink-0);
+    text-transform: uppercase;
+}
+
+#terminal-shell .tm-sec-body {
+    padding: 10px 12px;
+}
+
+/* Head-to-Head Model Comparator (.tm-cmp-grid) */
+#terminal-shell .tm-cmp-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 6px;
+    padding: 8px 10px;
+}
+
+#terminal-shell .tm-cmp-col {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 8px;
+    background: var(--tm-card);
+    border: 1px solid var(--tm-bd);
+    border-top: 2px solid var(--col-accent, var(--tm-cyan));
+    min-width: 0;
+}
+
+#terminal-shell .tm-cmp-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 4px;
+}
+
+#terminal-shell .tm-cmp-name {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--tm-ink-0);
+    line-height: 1.25;
+}
+
+#terminal-shell .tm-cmp-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 6px;
+    font-size: 9.5px;
+    padding: 2px 0;
+    border-bottom: 1px solid var(--tm-bd-soft);
+}
+#terminal-shell .tm-cmp-row:last-child {
+    border-bottom: none;
+}
+
+/* ════════════════════════════════════════════════════════════════════════════════════════════════════
+   SEMANTIC BADGES, DELTAS, NUMERIC TICK FLASHES & STATES
+   ════════════════════════════════════════════════════════════════════════════════════════════════════ */
+#terminal-shell .tm-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    max-width: 100%;
+    padding: 1px 6px;
+    font-size: 8.5px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    border: 1px solid var(--tm-bd-hi);
+    background: rgba(255, 255, 255, 0.04);
+    color: var(--tm-ink-1);
+}
+
+/* Long paper/reference badges inside cards wrap or clamp cleanly within card bounds */
+#terminal-shell .tm-card .tm-badge {
+    display: inline-block;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    vertical-align: middle;
+}
+
+#terminal-shell .tm-badge-cyan {
+    color: var(--tm-cyan);
+    border-color: rgba(79, 240, 255, 0.5);
+    background: rgba(79, 240, 255, 0.1);
+}
+#terminal-shell .tm-badge-gold {
+    color: var(--tm-gold);
+    border-color: rgba(255, 216, 74, 0.5);
+    background: rgba(255, 216, 74, 0.1);
+}
+#terminal-shell .tm-badge-magenta {
+    color: var(--tm-magenta);
+    border-color: rgba(255, 79, 216, 0.5);
+    background: rgba(255, 79, 216, 0.1);
+}
+#terminal-shell .tm-badge-emerald {
+    color: var(--tm-emerald);
+    border-color: rgba(74, 222, 128, 0.5);
+    background: rgba(74, 222, 128, 0.1);
+}
+#terminal-shell .tm-badge-coral {
+    color: var(--tm-coral);
+    border-color: rgba(255, 74, 94, 0.55);
+    background: rgba(255, 74, 94, 0.12);
+}
+#terminal-shell .tm-badge-violet {
+    color: var(--tm-violet);
+    border-color: rgba(167, 139, 250, 0.5);
+    background: rgba(167, 139, 250, 0.1);
+}
+
+#terminal-shell .tm-up {
+    color: var(--tm-emerald);
+    font-weight: 700;
+}
+#terminal-shell .tm-down {
+    color: var(--tm-coral);
+    font-weight: 700;
+}
+#terminal-shell .tm-flat {
+    color: var(--tm-ink-3);
+}
+
+#terminal-shell .tm-clickable,
+#terminal-shell [data-entity-kind],
+#terminal-shell [data-view] {
+    cursor: pointer;
+}
+
+/* Restrained 350ms numeric tick flash */
+#terminal-shell .tm-flash-up {
+    animation: tmFlashUp 0.38s ease-out;
+}
+#terminal-shell .tm-flash-down {
+    animation: tmFlashDown 0.38s ease-out;
+}
+
+@keyframes tmFlashUp {
+    0% {
+        background-color: rgba(74, 222, 128, 0.32);
+        color: #f6f3ff;
+    }
+    100% {
+        background-color: transparent;
+    }
+}
+
+@keyframes tmFlashDown {
+    0% {
+        background-color: rgba(255, 74, 94, 0.32);
+        color: #f6f3ff;
+    }
+    100% {
+        background-color: transparent;
+    }
+}
+
+/* Empty / loading states */
+#terminal-shell .tm-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    height: 100%;
+    min-height: 90px;
+    padding: 16px;
+    color: var(--tm-ink-3);
+    font-size: 10.5px;
+    letter-spacing: 0.05em;
+    text-align: center;
+}
+
+/* Responsive tweaks for inner widget grids */
+@media (max-width: 900px) {
+    #terminal-shell .tm-dual {
+        grid-template-columns: 1fr;
+        height: auto;
+    }
+    #terminal-shell .tm-dual > div,
+    #terminal-shell .tm-dual-col {
+        height: auto;
+        overflow: visible;
+        gap: 8px;
+    }
+    #terminal-shell .tm-dual > div:first-child {
+        border-right: none;
+        border-bottom: 1px solid var(--tm-bd);
+    }
+    #terminal-shell .tm-dual .tm-radar-wrap {
+        min-height: 190px;
+        padding: 8px 0;
+        overflow: visible;
+    }
+    #terminal-shell .tm-quad {
+        height: auto;
+        grid-template-rows: auto auto;
+    }
+    #terminal-shell .tm-ring-layout {
+        flex-direction: column;
+        align-items: stretch;
+        height: auto;
+    }
+}

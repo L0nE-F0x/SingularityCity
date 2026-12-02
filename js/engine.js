@@ -2973,8 +2973,8 @@ async function enterCity(opts = {}) {
 
     // ─── BUTTON ANIMATION — only the clicked button animates ───
     // The other button gets locked out (disabled + dim) to show it's no longer interactive.
-    const cityBtn = document.querySelector('.land-enter');
-    const termBtn = document.querySelector('.land-terminal');
+    const cityBtn = document.querySelector('.land-enter, #landing .btn-epic.btn-primary');
+    const termBtn = document.querySelector('.land-terminal, #landing .btn-epic.btn-secondary');
     const clickedBtn = isTerminal ? termBtn : cityBtn;
     const otherBtn = isTerminal ? cityBtn : termBtn;
 
