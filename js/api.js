@@ -58,6 +58,11 @@ const API = {
     liveNews: [],
     regulationNews: [],
     arxivPapers: [],
+    arxivStatus: 'idle',
+    arxivSource: '',
+    arxivError: '',
+    arxivFetchedAt: 0,
+    _arxivPromise: null,
     vcDeals: [],
     supplyChainNews: [],
     newsIdx: 0,
@@ -1591,32 +1596,123 @@ const API = {
         }
     },
 
-    // ═══ ARXIV PAPERS — real CS/AI papers for conference poster sessions ═══
-    async fetchArxivPapers() {
-        const isDeployed = !['localhost', '127.0.0.1'].includes(window.location.hostname);
-        const url = isDeployed
-            ? '/api/arxiv/query?search_query=cat:cs.AI+OR+cat:cs.LG+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&max_results=20'
-            : 'https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.LG+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&max_results=20';
-        try {
-            const r = await fetch(url, { signal: AbortSignal.timeout(12000) });
-            if (!r.ok) return;
-            const text = await r.text();
+    // ═══ ARXIV PAPERS — real CS/AI papers for conference posters, newspaper, Kardashev & Terminal ═══
+    // Served via same-origin /api/arxiv (netlify/functions/arxiv.mjs; mirrored by serve.py)
+    // because export.arxiv.org/api/query returns HTTP 403 Forbidden from arXiv's edge.
+    async fetchArxivPapers({ force = false } = {}) {
+        if (this._arxivPromise && !force) return this._arxivPromise;
+
+        const parseAtomFallback = (xmlText) => {
             const parser = new DOMParser();
-            const xml = parser.parseFromString(text, 'text/xml');
+            const xml = parser.parseFromString(xmlText, 'text/xml');
             const entries = xml.querySelectorAll('entry');
-            const papers = [];
+            const out = [];
             entries.forEach((e) => {
                 const title = e.querySelector('title')?.textContent?.trim().replace(/\s+/g, ' ');
-                const id = e.querySelector('id')?.textContent?.split('/abs/').pop() || '';
-                const published = e.querySelector('published')?.textContent?.split('T')[0] || '';
-                if (title) papers.push({ title, id, published });
+                const linkHref = e.querySelector('link')?.getAttribute('href') || '';
+                const rawId = e.querySelector('id')?.textContent?.trim() || '';
+                const idMatch =
+                    linkHref.match(/arxiv\.org\/abs\/([^\s?#]+)/i) ||
+                    rawId.match(/arxiv\.org\/abs\/([^\s?#]+)/i) ||
+                    rawId.match(/oai:arXiv\.org:([^\s]+)/i);
+                const id = idMatch ? idMatch[1].replace(/v\d+$/i, '') : '';
+                const published =
+                    (e.querySelector('published')?.textContent || e.querySelector('updated')?.textContent || '')
+                        .trim()
+                        .split('T')[0] || '';
+                const cats = Array.from(e.querySelectorAll('category'))
+                    .map((c) => c.getAttribute('term') || '')
+                    .filter(Boolean);
+                const category =
+                    cats.find((c) => c === 'cs.AI' || c === 'cs.LG' || c === 'cs.CL') || cats[0] || '';
+                const authorNames = Array.from(e.querySelectorAll('author > name'))
+                    .map((n) => n.textContent?.trim())
+                    .filter(Boolean);
+                const authors =
+                    authorNames.length > 5
+                        ? authorNames.slice(0, 5).join(', ') + ' et al.'
+                        : authorNames.join(', ');
+                if (title && id) {
+                    out.push({
+                        id,
+                        title,
+                        published,
+                        authors,
+                        category,
+                        categories: cats.length ? cats : category ? [category] : [],
+                        url: `https://arxiv.org/abs/${id}`,
+                    });
+                }
             });
-            if (papers.length > 0) {
-                this.arxivPapers = papers;
+            return out;
+        };
+
+        const run = (async () => {
+            this.arxivStatus = 'loading';
+            this.arxivError = '';
+            try {
+                const r = await fetch('/api/arxiv?limit=30', { signal: AbortSignal.timeout(12000) });
+                const ctype = (r.headers.get('content-type') || '').toLowerCase();
+                let papers = [];
+                let source = 'arxiv';
+
+                if (ctype.includes('json')) {
+                    const data = await r.json();
+                    if (!r.ok || data.status === 'error') {
+                        throw new Error((data && data.message) || `HTTP ${r.status}`);
+                    }
+                    source = data.source || 'arxiv';
+                    const rawList = Array.isArray(data.papers) ? data.papers : [];
+                    papers = rawList
+                        .filter((p) => p && p.title && p.id)
+                        .map((p) => {
+                            const id = String(p.id).trim();
+                            return {
+                                id,
+                                title: String(p.title).trim(),
+                                published: String(p.published || '').trim(),
+                                authors: String(p.authors || '').trim(),
+                                category: String(p.category || '').trim(),
+                                categories: Array.isArray(p.categories) ? p.categories : [],
+                                url: p.url || `https://arxiv.org/abs/${id}`,
+                            };
+                        });
+                } else {
+                    if (!r.ok) throw new Error(`HTTP ${r.status}`);
+                    const text = await r.text();
+                    papers = parseAtomFallback(text);
+                }
+
+                if (papers.length > 0) {
+                    this.arxivPapers = papers;
+                    this.arxivSource = source;
+                    this.arxivStatus = 'live';
+                    this.arxivError = '';
+                    this.arxivFetchedAt = Date.now();
+                } else {
+                    throw new Error('empty paper stream');
+                }
+            } catch (e) {
+                const msg = e && e.message ? e.message : String(e);
+                console.warn('[arXiv] Fetch failed:', msg);
+                if (this.arxivPapers.length > 0) {
+                    this.arxivStatus = 'live';
+                    this.arxivError = '';
+                } else {
+                    this.arxivStatus = 'error';
+                    this.arxivError = msg;
+                }
+            } finally {
+                this._arxivPromise = null;
+                if (typeof Terminal !== 'undefined' && typeof Terminal.requestRefresh === 'function') {
+                    Terminal.requestRefresh();
+                }
             }
-        } catch (e) {
-            console.warn('[arXiv] Fetch failed:', e.message);
-        }
+            return this.arxivPapers;
+        })();
+
+        this._arxivPromise = run;
+        return run;
     },
 
     // ═══ LIVE VC DEALS — parses funding headlines from venture RSS feeds ═══

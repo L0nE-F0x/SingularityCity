@@ -332,6 +332,26 @@ const Newspaper = {
             AutoTour.stop('newspaper');
             AutoTour._lastInputAt = performance.now();
         }
+
+        // If arXiv hasn't populated yet, fetch immediately and live-refresh the open edition.
+        if (
+            typeof API !== 'undefined' &&
+            (!API.arxivPapers || API.arxivPapers.length === 0) &&
+            typeof API.fetchArxivPapers === 'function'
+        ) {
+            Promise.resolve(API.fetchArxivPapers()).then((papers) => {
+                if (
+                    papers &&
+                    papers.length > 0 &&
+                    this._isOpen &&
+                    this._modalEl &&
+                    this._activeEdition !== 'archive'
+                ) {
+                    this._modalEl.innerHTML = this._buildModalHTML();
+                    this._wireModal(this._modalEl);
+                }
+            });
+        }
     },
 
     // Wire close / pdf / tab handlers — called fresh after every render so swapping

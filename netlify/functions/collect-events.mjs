@@ -24,6 +24,7 @@
 // ════════════════════════════════════════════════════════════════════════════
 
 import { AI_TITLE_RE } from './_shared/ai-keywords.mjs';
+import { fetchArxivPaperList } from './_shared/arxiv-papers.mjs';
 
 const SUPABASE_URL = process.env.SUPABASE_URL;
 const SUPABASE_KEY = process.env.SUPABASE_SERVICE_KEY;
@@ -265,46 +266,35 @@ async function collectFromLaunchLib() {
 
 // ─── ARXIV (recent AI papers, classified by lab-keyword match in title/abstract) ─
 async function collectFromArxiv() {
-    // 30 most recent cs.AI / cs.CL / cs.LG submissions.
-    const url = 'https://export.arxiv.org/api/query?' +
-        'search_query=cat:cs.AI+OR+cat:cs.CL+OR+cat:cs.LG' +
-        '&sortBy=submittedDate&sortOrder=descending&max_results=30';
-    let xml;
+    let papers;
     try {
-        const res = await fetch(url, { signal: AbortSignal.timeout(8000) });
-        if (!res.ok) throw new Error('HTTP ' + res.status);
-        xml = await res.text();
+        const res = await fetchArxivPaperList({
+            limit: 150,
+            maxBytes: 1536 * 1024,
+            includeSummary: true,
+            balance: false,
+        });
+        papers = res.papers;
     } catch (e) {
         console.warn('[arXiv] fetch failed:', e.message);
         return [];
     }
 
-    // Parse Atom feed with regex (avoid bundling an XML parser).
     const entries = [];
-    const entryRe = /<entry>([\s\S]*?)<\/entry>/g;
-    let m;
-    while ((m = entryRe.exec(xml)) !== null) {
-        const block = m[1];
-        const tag = (t) => {
-            const rr = new RegExp('<' + t + '[^>]*>([\\s\\S]*?)<\\/' + t + '>');
-            const mm = block.match(rr);
-            return mm ? mm[1].replace(/\s+/g, ' ').trim() : null;
-        };
-        const arxivIdUrl = tag('id') || '';
-        const arxivId = arxivIdUrl.replace(/^.*\/abs\//, '');
-        if (!arxivId) continue;
-        const title = tag('title');
-        const summary = tag('summary');
-        const published = tag('published');
-        if (!title) continue;
+    for (const paper of papers) {
+        const arxivId = paper.id;
+        const title = paper.title;
+        if (!arxivId || !title) continue;
 
-        const haystack = title + ' ' + (summary || '');
+        const haystack = title + ' ' + (paper.summary || '');
         const { lab } = classifyTitle(haystack);
         // arXiv: only log if we matched a known lab — pure academic papers
         // without industry ties produce too much noise.
         if (!lab) continue;
 
-        const ts = published ? new Date(published) : new Date();
+        const rawDate = paper.publishedIso || (paper.published ? `${paper.published}T00:00:00Z` : '');
+        const ts = rawDate ? new Date(rawDate) : new Date();
+        if (Number.isNaN(ts.getTime())) continue;
         const ageDays = (Date.now() - ts.getTime()) / 86400000;
         if (ageDays > 14) continue;
 
@@ -319,8 +309,9 @@ async function collectFromArxiv() {
             url: `https://arxiv.org/abs/${arxivId}`,
             score: 65,
             ts: ts.toISOString(),
-            event_date: utcDateString(ts)
+            event_date: utcDateString(ts),
         });
+        if (entries.length >= 20) break;
     }
     return entries;
 }
